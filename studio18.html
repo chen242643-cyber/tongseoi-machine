@@ -1,406 +1,690 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11101a">
-<title>Studio 18+ · 仓库引用 Tongseoi-Machine · 本地 AI 创作</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Studio · 三合一单文件版</title>
 <style>
-:root{--bg:#100f18;--card:#1b1a28;--line:#343247;--text:#f5f1fa;--muted:#aaa5b8;--pink:#ff83bd;--violet:#a78bfa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#3a2344 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
-header{padding:17px 4vw;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;background:#100f18df;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}.logo{font-weight:900;font-size:20px}.logo b{color:var(--pink)}.tag{border:1px solid #ff83bd66;color:#ffd4e8;padding:4px 10px;border-radius:30px;font-size:12px}
-main{max-width:1400px;margin:auto;padding:25px 3vw 60px}.hero h1{font-size:clamp(26px,4vw,38px);margin:0}.hero p{color:var(--muted);margin:6px 0 22px}.grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:18px;align-items:start}.card{background:linear-gradient(145deg,#201e2d,#171621);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h2{font-size:18px;margin:0 0 15px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;color:#ddd7e9;margin-bottom:6px}.field textarea,.field select,.field input{width:100%;background:#11101a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:none}.field textarea{min-height:116px;resize:vertical}.field :focus{border-color:var(--pink)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:#292638;color:#e4deed;border-radius:30px;padding:7px 10px;font-size:12px}.chip.active{border-color:var(--pink);background:#48283e;color:#ffd5e8}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:750;background:linear-gradient(110deg,var(--pink),var(--violet));color:#1b1220}button.alt{background:#292638;border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:13px;padding:11px;border-radius:10px;background:#11101a;border:1px solid var(--line);color:var(--muted);font-size:13px;white-space:pre-wrap}.progress{height:8px;background:#302d40;border-radius:9px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .2s}.note{background:#11101a;border:1px solid var(--line);padding:11px;border-radius:10px;color:var(--muted);font-size:12px;margin-top:13px}.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}.item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#11101a}.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.item div{padding:8px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}.item a{color:#ffc4df;text-decoration:none}.empty{grid-column:1/-1;text-align:center;border:1px dashed #514b63;border-radius:12px;padding:42px 15px;color:var(--muted)}details{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}summary{cursor:pointer;font-weight:700}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#777184;font-size:12px;padding:22px}@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:500px){.row{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}
-.tangbox{border:1px solid #ff83bd44;background:#15131f;border-radius:12px;padding:12px;margin:14px 0}
-.tangbox summary{color:#ffd4e8}
-.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:#ddd7e9}
-.switch input{width:auto;padding:0;margin:0}
-.tang-preview{min-height:150px!important;font-size:12px;line-height:1.5}
-.tang-meta{font-size:11px;color:#8d879d;margin-top:6px}
-.repo-status{font-size:12px;color:#ffd4e8;background:#11101a;border:1px solid #ff83bd44;border-radius:10px;padding:10px;margin-top:10px;white-space:pre-wrap}
+  :root{--bg:#0d0f0e;--line:#2a302a;--txt:#e9efe9;--sub:#93a093;--green:#7bd88f;--accent:#e0c56a;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--txt);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  /* 顶部标签栏 */
+  .tabs{display:flex;align-items:stretch;background:linear-gradient(180deg,#121612,#0d0f0e);
+    border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);flex-shrink:0}
+  .tab{flex:1;text-align:center;padding:13px 4px;font-size:13px;color:var(--sub);cursor:pointer;
+    border-bottom:2px solid transparent;transition:.15s;user-select:none;-webkit-tap-highlight-color:transparent}
+  .tab .ico{font-size:17px;display:block;margin-bottom:2px}
+  .tab.on{color:var(--green);border-bottom-color:var(--green);font-weight:600}
+  /* 内容区：所有iframe堆叠，切换显示 */
+  .panels{flex:1;position:relative;overflow:hidden}
+  .panel{position:absolute;inset:0;width:100%;height:100%;border:none;display:none;background:var(--bg)}
+  .panel.on{display:block}
+  /* 首页 */
+  .home{position:absolute;inset:0;overflow:auto;padding:24px 18px 40px;display:none}
+  .home.on{display:block}
+  .home h1{font-size:24px;font-weight:800;text-align:center;
+    background:linear-gradient(90deg,var(--green),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .home .sub{text-align:center;color:var(--sub);font-size:12.5px;margin:8px 0 20px;line-height:1.6}
+  .card{background:linear-gradient(180deg,#151815,#1b1f1b);border:1px solid var(--line);border-radius:16px;
+    padding:18px;margin-bottom:12px;cursor:pointer;transition:transform .15s,border-color .15s}
+  .card:active{transform:scale(.99)}
+  .card:hover{border-color:var(--green)}
+  .card .ico{font-size:34px}
+  .card h3{font-size:16px;margin:8px 0 5px}
+  .card p{color:var(--sub);font-size:12px;line-height:1.6}
+  .card .tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:6px;margin-top:9px;
+    background:rgba(123,216,143,.15);color:var(--green)}
+  .tip{color:var(--sub);font-size:11px;line-height:1.7;margin-top:18px;text-align:center;
+    border-top:1px dashed var(--line);padding-top:14px}
+  code{background:#0c0f0c;padding:1px 6px;border-radius:4px;color:var(--green)}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ Studio <b>18+</b></div><div class="tag">仓库引用 · Tongseoi-Machine</div></header>
-<main>
-<div class="hero"><h1>本地 AI 图片创作工作台</h1><p>模型在浏览器中运行；首次使用需联网下载模型。页面会直接引用仓库 <b>chen242643-cyber/tongseoi-machine</b> 中的糖水机规则。</p></div>
-<div class="grid">
-<section class="card">
-<h2>创作设置</h2>
-<div class="field"><label>画面描述（建议简短、具体；英文效果更好）</label><textarea id="prompt">一位成年女性角色，长发，精致自然的五官，浅粉色时尚服装，优雅自然的姿势，柔和室内光，真实细腻的摄影质感，浅景深，高细节。</textarea></div>
-<div class="field"><label>创作分类</label><div class="chips" id="cats"><button class="chip active">真人写真</button><button class="chip">动漫风格</button><button class="chip">奇幻角色</button><button class="chip">时尚大片</button><button class="chip">艺术人像</button></div></div>
-<div class="field"><label>姿势 / 构图</label><div class="chips" id="poses"><button class="chip active">自然站姿</button><button class="chip">坐姿</button><button class="chip">侧身回眸</button><button class="chip">行走抓拍</button><button class="chip">全身构图</button><button class="chip">半身特写</button><button class="chip">倚靠窗边</button><button class="chip">回头微笑</button></div></div>
-<div class="row">
-<div class="field"><label>光线</label><select id="light"><option>柔和自然室内光</option><option>清晨窗边光</option><option>电影感侧逆光</option><option>棚拍柔光</option><option>霓虹夜景</option></select></div>
-<div class="field"><label>色调</label><select id="tone"><option>浅粉与奶油色</option><option>冷白高级灰</option><option>暖金色</option><option>清新日系</option><option>高饱和梦幻色</option></select></div>
-</div>
+  <!-- 顶部标签：首页 / 糖水机 / 写真 -->
+  <div class="tabs">
+    <div class="tab on" data-t="home"><span class="ico">✦</span>首页</div>
+    <div class="tab" data-t="p1"><span class="ico">🜲</span>糖水机</div>
+    <div class="tab" data-t="p2"><span class="ico">📷</span>写真</div>
+  </div>
 
-<details class="tangbox" open>
-<summary>糖水机美学引擎 · 直接引用仓库规则</summary>
+  <div class="panels">
+    <!-- 首页 -->
+    <div class="home on" id="home">
+      <h1>✦ AI Studio</h1>
+      <div class="sub">三合一单文件版 · 免Key生图 + 提示词编译<br>存一个文件，双击/点开即用</div>
+      <div class="card" onclick="go('p1')">
+        <div class="ico">🜲</div>
+        <h3>糖水机 · 生图</h3>
+        <p>把一句话方向编译成「世界锚点+光源来处+构图协议+情绪线索」的电影感提示词，再出图。</p>
+        <span class="tag">提示词编译器</span>
+      </div>
+      <div class="card" onclick="go('p2')">
+        <div class="ico">📷</div>
+        <h3>写真生成器</h3>
+        <p>填画面描述、加风格标签、选画幅数量，快速写真风出图并下载。</p>
+        <span class="tag">快速出图</span>
+      </div>
+      <div class="tip">
+        默认调用公共免Key接口（Pollinations），仅供体验，可能限流。<br>
+        想要稳定高清：点页面里「复制提示词」→ 粘贴到 <b>即梦 / 元宝</b> 出图最稳。<br>
+        满意图请随手<b>长按保存到相册</b>。
+      </div>
+    </div>
 
-<div class="field">
-  <label class="switch"><input type="checkbox" id="useTang" checked> 启用糖水机美学与叙事秩序</label>
-  <label class="switch" style="margin-top:8px"><input type="checkbox" id="useRepoRules" checked> 注入仓库内 Tongseoi-Machine 规则摘要</label>
-</div>
+    <!-- 糖水机（内嵌） -->
+    <iframe class="panel" id="p1" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;糖水机 · AI 生图（引用 Tongseoi Machine）&lt;/title&gt;
+&lt;style&gt;
+  :root{
+    --bg:#0d0f0e; --card:#151815; --card2:#1b1f1b; --line:#2a302a;
+    --txt:#e9efe9; --sub:#93a093; --green:#7bd88f; --green2:#a8e6b8;
+    --accent:#e0c56a; --warn:#ffcc4d; --err:#ff6b6b; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+    background:radial-gradient(1100px 600px at 85% -10%,#1d2b20 0%,transparent 60%),
+               radial-gradient(900px 500px at -10% 25%,#242410 0%,transparent 55%),var(--bg);
+    color:var(--txt);min-height:100vh;padding:16px;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  header{text-align:center;padding:20px 0 8px}
+  header h1{font-size:23px;font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--green2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  header p{color:var(--sub);font-size:12.5px;margin-top:6px;line-height:1.6}
+  header .from{font-size:11px;color:var(--green);opacity:.85}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  @media(max-width:880px){.layout{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card h2{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+  label{display:block;font-size:12px;color:var(--sub);margin:10px 0 6px}
+  textarea,input,select{width:100%;background:#101310;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:13px;font-family:inherit;outline:none;transition:border-color .15s}
+  textarea{resize:vertical;min-height:70px;line-height:1.55}
+  textarea:focus,input:focus,select:focus{border-color:var(--green)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}.row&gt;*{flex:1;min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{font-size:11px;padding:5px 10px;border-radius:20px;cursor:pointer;background:#101310;border:1px solid var(--line);color:var(--sub);transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--green)}
+  .chip.on{background:linear-gradient(90deg,var(--green),#4f9c66);color:#0d0f0e;border-color:transparent;font-weight:600}
+  .btn{width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;cursor:pointer;font-size:14px;font-weight:700;color:#0d0f0e;
+    background:linear-gradient(90deg,var(--green2),var(--accent));transition:transform .1s,opacity .2s}
+  .btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:500;margin-top:8px}
+  .btn.mini{margin-top:0;font-size:12px;padding:8px}
+  .adv{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .adv summary{cursor:pointer;font-size:12px;color:var(--sub);list-style:none}
+  .adv summary::-webkit-details-marker{display:none}
+  .adv[open] summary{margin-bottom:8px}
+  .hint{font-size:11px;color:var(--sub);line-height:1.65;margin-top:8px}
+  .out{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .ph{color:var(--sub);font-size:13px;text-align:center;line-height:1.7}.ph .big{font-size:40px;margin-bottom:6px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .gallery img,.single{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+  .spinner{width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .status{font-size:12px;padding:8px 12px;border-radius:8px;width:100%;text-align:center;display:none}
+  .status.show{display:block}
+  .status.ok{background:rgba(123,216,143,.12);color:var(--green);border:1px solid rgba(123,216,143,.3)}
+  .status.err{background:rgba(255,107,107,.12);color:var(--err);border:1px solid rgba(255,107,107,.3)}
+  .status.info{background:rgba(224,197,106,.12);color:var(--accent);border:1px solid rgba(224,197,106,.3)}
+  .actions{display:flex;gap:8px;width:100%;margin-top:4px;flex-wrap:wrap}
+  .compiled{width:100%;background:#0c0f0c;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;line-height:1.6;color:var(--green2);max-height:200px;overflow:auto;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .badge{font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(123,216,143,.15);color:var(--green);margin-left:auto}
+  .sec-t{font-size:11px;color:var(--accent);margin:12px 0 4px;font-weight:600}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;header&gt;
+    &lt;h1&gt;✦ 糖水机 · AI 生图&lt;/h1&gt;
+    &lt;p&gt;引用 &lt;b&gt;Tongseoi Machine&lt;/b&gt; 影像美学与叙事判断系统 · 把简单方向编译成“可拍摄”画面 · 免 Key 出图&lt;/p&gt;
+    &lt;p class=&quot;from&quot;&gt;规则来源：Slevin-Wong/Tongseoi-Machine（MIT）· 甜而不腻，美得有来处&lt;/p&gt;
+  &lt;/header&gt;
 
-<div class="btns">
-  <button class="alt" id="fetchRepo">读取仓库糖水机规则</button>
-  <a href="https://github.com/chen242643-cyber/tongseoi-machine" target="_blank" rel="noopener" style="align-self:center;color:#ffc4df;font-size:12px">打开仓库</a>
-</div>
-<div class="repo-status" id="repoStatus">尚未读取仓库。点击“读取仓库糖水机规则”，或直接生成时自动尝试。</div>
+  &lt;div class=&quot;layout&quot;&gt;
+    &lt;!-- 左：控制面板 --&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;创作方向&lt;/h2&gt;
 
-<div class="row" style="margin-top:12px">
-<div class="field"><label>叙事母题</label><select id="narrative">
-<option>都市雨夜</option><option>清晨窗边</option><option>老巷午后</option><option>海边黄昏</option>
-<option>工作室肖像</option><option>复古胶片</option><option>东方庭院</option><option>未来城市</option>
-</select></div>
-<div class="field"><label>镜头语言</label><select id="lens">
-<option>35mm 环境抓拍</option><option>50mm 人像</option><option>85mm 浅景深</option><option>24mm 广角环境</option>
-<option>135mm 长焦压缩</option><option>俯拍构图</option><option>仰拍构图</option><option>侧逆光轮廓</option>
-</select></div>
-</div>
-<div class="row">
-<div class="field"><label>美学风格</label><select id="aesthetic">
-<option>日系清透</option><option>电影感</option><option>时尚编辑</option><option>胶片颗粒</option>
-<option>油画质感</option><option>赛博霓虹</option><option>极简高级</option>
-</select></div>
-<div class="field"><label>时间 / 天气</label><select id="time">
-<option>自然光</option><option>晴天</option><option>阴天</option><option>雨天</option>
-<option>黄昏</option><option>夜晚</option><option>雾晨</option>
-</select></div>
-</div>
+      &lt;label&gt;一句话方向（谁 · 在哪 · 做什么 · 什么情绪）&lt;/label&gt;
+      &lt;textarea id=&quot;idea&quot;&gt;雨后仍在营业的街边旧书店，一个卷发女生低头翻唱片，安静又期待&lt;/textarea&gt;
 
-<div class="field"><label>糖水机提示词预览（可手动微调）</label><textarea id="tangPreview" class="tang-preview"></textarea><div class="tang-meta" id="tangMeta">原则：先让世界成立，再让镜头发生。</div></div>
-<div class="btns"><button class="alt" id="buildTang">刷新糖水机提示词</button></div>
-<div class="note">SD-Turbo 的 CLIP 提示词窗口很短，所以不会把整篇仓库文档直接塞进去，而是从仓库文件里提取核心规则摘要，再与选项合并成简短英文提示词。</div>
-</details>
+      &lt;div class=&quot;sec-t&quot;&gt;▸ 场景与时间（世界先于人）&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;div&gt;&lt;label&gt;时间 / 天气&lt;/label&gt;
+          &lt;select id=&quot;time&quot;&gt;
+            &lt;option&gt;雨后初晴&lt;/option&gt;&lt;option&gt;黄昏 golden hour&lt;/option&gt;&lt;option&gt;清晨薄雾&lt;/option&gt;
+            &lt;option&gt;阴天散射光&lt;/option&gt;&lt;option&gt;夜晚暖灯&lt;/option&gt;&lt;option&gt;正午硬光&lt;/option&gt;&lt;option&gt;雪天冷调&lt;/option&gt;
+          &lt;/select&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;label&gt;光源来处&lt;/label&gt;
+          &lt;select id=&quot;light&quot;&gt;
+            &lt;option&gt;店窗透出的暖光&lt;/option&gt;&lt;option&gt;百叶窗条纹光&lt;/option&gt;&lt;option&gt;逆光轮廓光&lt;/option&gt;
+            &lt;option&gt;侧光只照亮半张脸&lt;/option&gt;&lt;option&gt;顶光偏侧暖黄&lt;/option&gt;&lt;option&gt;水面反射光&lt;/option&gt;&lt;option&gt;霓虹混合光&lt;/option&gt;
+          &lt;/select&gt;&lt;/div&gt;
+      &lt;/div&gt;
 
-<div class="row">
-<div class="field"><label>生成数量（最多 30 张）</label><select id="count"><option>1</option><option>2</option><option>4</option><option>6</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
-<div class="field"><label>随机种子</label><input id="seed" type="number" placeholder="自动随机"></div>
-</div>
-<div class="field"><label>负面提示词（可选）</label><input id="negative" placeholder="低清晰度、模糊、畸形手指、文字、水印"></div>
-<div class="btns"><button id="load">① 加载本地模型</button><button id="generate" disabled>② 开始生成</button><button class="alt" id="stop" disabled>停止</button><button class="alt" id="random">随机姿势</button></div>
-<div class="progress"><i id="bar"></i></div><div class="status" id="status">尚未加载模型。模型为 SD-Turbo，首次下载可能需要数 GB 存储空间和较长时间。</div>
-<details><summary>设备与模型状态</summary><p class="small" id="device">正在检测设备能力……</p><p class="small">当前模型：SD-Turbo（浏览器 WebGPU 推理，固定 512×512）。该轻量模型适合快速体验，效果不等同于大型桌面扩散模型。</p></details>
-<div class="note">重要：此方案不需要 API Key 或你自己的服务器，但首次下载模型需要互联网与数 GB 空间。需要支持 WebGPU 的浏览器和兼容 GPU。iPhone / iPad Safari 可能不支持或无法承载模型；若检测失败，请换用较新的桌面版 Chrome 或 Edge。</div>
-</section>
-<section class="card">
-<div class="headrow"><div><h2 style="margin:0">作品图库</h2><div class="small">图片在本次页面会话中展示，可逐张下载。</div></div><button class="alt" id="clear">清空图库</button></div>
-<div class="gallery" id="gallery"><div class="empty">✧<br><br>还没有生成图片</div></div>
-</section>
-</div>
-</main>
-<footer>Studio 18+ · 浏览器本地推理 · 仓库引用 Tongseoi-Machine · 请遵守法律、模型许可与他人肖像权</footer>
-<script type="module">
-const $=id=>document.getElementById(id);
-let client=null,activeCat='真人写真',activePose='自然站姿',stopFlag=false,images=[],tangDirty=false;
-let repoRulesText='',repoRuleDigest='',repoLoaded=false,repoLoading=false;
+      &lt;div class=&quot;sec-t&quot;&gt;▸ 镜头与构图&lt;/div&gt;
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;div&gt;&lt;label&gt;机位 / 景别&lt;/label&gt;
+          &lt;select id=&quot;cam&quot;&gt;
+            &lt;option&gt;中景平视&lt;/option&gt;&lt;option&gt;低角度仰拍&lt;/option&gt;&lt;option&gt;高角度俯拍&lt;/option&gt;
+            &lt;option&gt;越肩视角&lt;/option&gt;&lt;option&gt;近景特写&lt;/option&gt;&lt;option&gt;广角全景交代环境&lt;/option&gt;
+          &lt;/select&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;label&gt;画幅&lt;/label&gt;
+          &lt;select id=&quot;ratio&quot;&gt;
+            &lt;option value=&quot;3:4&quot;&gt;竖版 3:4&lt;/option&gt;&lt;option value=&quot;2:3&quot;&gt;竖版 2:3&lt;/option&gt;
+            &lt;option value=&quot;1:1&quot;&gt;方形 1:1&lt;/option&gt;&lt;option value=&quot;16:9&quot;&gt;横版叙事 16:9&lt;/option&gt;
+          &lt;/select&gt;&lt;/div&gt;
+      &lt;/div&gt;
 
-const REPO='chen242643-cyber/tongseoi-machine';
-const BRANCH='main';
-const UPSTREAM='Slevin-Wong/Tongseoi-Machine';
-const CANDIDATES=[
- 'README.md','Tongseoi-Machine.md','Tongseoi Machine.md','tongseoi.md',
- 'SKILL.md','skill.md','prompt.md','rules.md','docs/README.md'
+      &lt;div class=&quot;sec-t&quot;&gt;▸ 身体线条（五类互斥，选一 · 靠服装自然呈现）&lt;/div&gt;
+      &lt;div class=&quot;chips&quot; id=&quot;lineChips&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;sec-t&quot;&gt;▸ 发色（六维系统）&lt;/div&gt;
+      &lt;div class=&quot;chips&quot; id=&quot;hairChips&quot;&gt;&lt;/div&gt;
+
+      &lt;div class=&quot;sec-t&quot;&gt;▸ 情绪基调（翻译成光线+姿态+道具）&lt;/div&gt;
+      &lt;div class=&quot;chips&quot; id=&quot;moodChips&quot;&gt;&lt;/div&gt;
+
+      &lt;label style=&quot;margin-top:12px&quot;&gt;世界锚点（具名物件，逗号分隔 · 让背景自己活着）&lt;/label&gt;
+      &lt;input id=&quot;anchors&quot; placeholder=&quot;湿石板路、褪色唱片封套、搪瓷杯、绿藤爬山虎、玻璃凝露…&quot;&gt;
+
+      &lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;
+        &lt;div&gt;&lt;label&gt;生成数量&lt;/label&gt;&lt;select id=&quot;num&quot;&gt;&lt;option&gt;1&lt;/option&gt;&lt;option selected&gt;2&lt;/option&gt;&lt;option&gt;4&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;label&gt;提示词语言&lt;/label&gt;&lt;select id=&quot;lang&quot;&gt;&lt;option value=&quot;zh&quot;&gt;中文&lt;/option&gt;&lt;option value=&quot;en&quot;&gt;English&lt;/option&gt;&lt;option value=&quot;both&quot;&gt;中英双语&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;details class=&quot;adv&quot;&gt;
+        &lt;summary&gt;⚙ 出图接口（默认免 Key 公共接口）&lt;/summary&gt;
+        &lt;p class=&quot;hint&quot;&gt;默认用 Pollinations 公共接口直接出图，无需 Key。想更高质量可在下方填 OpenAI 兼容接口 + 自己的 Key。&lt;/p&gt;
+        &lt;select id=&quot;preset&quot;&gt;
+          &lt;option value=&quot;pollinations&quot;&gt;Pollinations（免Key·默认）&lt;/option&gt;
+          &lt;option value=&quot;custom&quot;&gt;自定义 URL（OpenAI 兼容）&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;div id=&quot;customBox&quot; style=&quot;display:none;margin-top:8px&quot;&gt;
+          &lt;label&gt;接口地址&lt;/label&gt;&lt;input id=&quot;apiUrl&quot; placeholder=&quot;https://your-api/v1/images/generations&quot;&gt;
+          &lt;label&gt;API Key（可选）&lt;/label&gt;&lt;input id=&quot;apiKey&quot; type=&quot;password&quot; placeholder=&quot;sk-...&quot;&gt;
+          &lt;label&gt;模型名&lt;/label&gt;&lt;input id=&quot;model&quot; placeholder=&quot;gpt-image-1 / flux ...&quot;&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+
+      &lt;button class=&quot;btn&quot; id=&quot;compileBtn&quot;&gt;🜲 按糖水机规则编译提示词&lt;/button&gt;
+      &lt;button class=&quot;btn ghost&quot; id=&quot;genBtn&quot;&gt;✨ 编译并生成图片&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 右：结果区 --&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;编译结果 &amp; 出图 &lt;span class=&quot;badge&quot; id=&quot;modeBadge&quot;&gt;免Key&lt;/span&gt;&lt;/h2&gt;
+
+      &lt;label&gt;📜 编译后的结构化提示词（可编辑，将用于出图）&lt;/label&gt;
+      &lt;div class=&quot;compiled&quot; id=&quot;compiledBox&quot; contenteditable=&quot;true&quot;&gt;点左侧「编译提示词」生成结构化画面描述…&lt;/div&gt;
+
+      &lt;div class=&quot;out&quot; id=&quot;out&quot; style=&quot;margin-top:12px&quot;&gt;
+        &lt;div class=&quot;ph&quot;&gt;&lt;div class=&quot;big&quot;&gt;🖼️&lt;/div&gt;编译后点「生成图片」&lt;br&gt;画面会显示在这里&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;hint&quot; style=&quot;text-align:center;margin:16px 0&quot;&gt;
+    本页将 Tongseoi Machine（糖水机）的美学规则内置为“提示词编译器”：禁用 masterpiece/8k 等无效标签，用场景锚点、光源来处、构图协议与情绪边界编译出可拍摄描述。默认免 Key 接口仅供体验。
+  &lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+/* ===== 糖水机规则数据（提炼自 Tongseoi Machine） ===== */
+const LINES=[&#x27;修长直线（清冷挺拔）&#x27;,&#x27;柔和S曲线（温婉流动）&#x27;,&#x27;利落几何线（干练利落）&#x27;,&#x27;松弛垂坠线（慵懒随意）&#x27;,&#x27;张力斜线（动感力量）&#x27;];
+const HAIRS=[&#x27;墨黑&#x27;,&#x27;深棕&#x27;,&#x27;栗棕&#x27;,&#x27;亚麻浅金&#x27;,&#x27;冷调茶灰&#x27;,&#x27;酒红挑染&#x27;];
+const MOODS=[
+  {t:&#x27;安静期待&#x27;,light:&#x27;逆光带轮廓光&#x27;,pose:&#x27;身体前倾、脚尖朝门&#x27;,prop:&#x27;反复亮屏看时间的手机&#x27;},
+  {t:&#x27;疲惫松弛&#x27;,light:&#x27;顶光偏侧暖黄&#x27;,pose:&#x27;肩线塌下、手指松开&#x27;,prop:&#x27;凉透的外卖盒&#x27;},
+  {t:&#x27;释然通透&#x27;,light:&#x27;大面积柔光&#x27;,pose:&#x27;靠上椅背、掌心向上&#x27;,prop:&#x27;推到一边的未拆快递&#x27;},
+  {t:&#x27;微醺温柔&#x27;,light:&#x27;暖黄低照度&#x27;,pose:&#x27;单手托腮、眼帘半垂&#x27;,prop:&#x27;一杯琥珀色饮品&#x27;},
+  {t:&#x27;清冷疏离&#x27;,light:&#x27;冷调侧光&#x27;,pose:&#x27;下颌微收、目光偏向画外&#x27;,prop:&#x27;玻璃上的凝露&#x27;},
 ];
+const BANNED=[&#x27;masterpiece&#x27;,&#x27;best quality&#x27;,&#x27;8k&#x27;,&#x27;4k&#x27;,&#x27;ultra detailed&#x27;,&#x27;超高清&#x27;,&#x27;大师级&#x27;,&#x27;史诗级&#x27;,&#x27;award-winning&#x27;];
 
-const poses=['自然站姿','坐姿','侧身回眸','行走抓拍','全身构图','半身特写','倚靠窗边','回头微笑'];
+function chipGroup(id,arr,multi){
+  const box=document.getElementById(id);const set=new Set();
+  arr.forEach((it,idx)=&gt;{
+    const label=typeof it===&#x27;string&#x27;?it:it.t;
+    const el=document.createElement(&#x27;span&#x27;);el.className=&#x27;chip&#x27;;el.textContent=label;
+    el.onclick=()=&gt;{
+      if(multi){ if(set.has(label)){set.delete(label);el.classList.remove(&#x27;on&#x27;);} else{set.add(label);el.classList.add(&#x27;on&#x27;);} }
+      else{ [...box.children].forEach(c=&gt;c.classList.remove(&#x27;on&#x27;)); set.clear(); set.add(label); el.classList.add(&#x27;on&#x27;); }
+    };
+    box.appendChild(el);
+  });
+  return set;
+}
+const lineSet=chipGroup(&#x27;lineChips&#x27;,LINES,false);
+const hairSet=chipGroup(&#x27;hairChips&#x27;,HAIRS,false);
+const moodSet=chipGroup(&#x27;moodChips&#x27;,MOODS.map(m=&gt;m.t),false);
 
-const MAP={
- cat:{
-  '真人写真':'realistic portrait photography of an adult woman, natural skin texture, refined facial features',
-  '动漫风格':'anime illustration style, clean line art, expressive eyes, cel-shaded lighting',
-  '奇幻角色':'fantasy character concept art, elaborate costume, otherworldly atmosphere',
-  '时尚大片':'high-fashion editorial photography, styled wardrobe, confident presence',
-  '艺术人像':'fine art portrait photography, expressive mood, gallery-quality composition'
- },
- pose:{
-  '自然站姿':'standing naturally, relaxed posture',
-  '坐姿':'seated pose, relaxed body language',
-  '侧身回眸':'side profile turning back over the shoulder, elegant neck line',
-  '行走抓拍':'walking candid shot, natural motion',
-  '全身构图':'full-body composition, complete outfit visible',
-  '半身特写':'half-body close-up, focus on face and upper body',
-  '倚靠窗边':'leaning beside a window, soft window light',
-  '回头微笑':'looking back with a gentle smile, warm expression'
- },
- light:{
-  '柔和自然室内光':'soft natural indoor light, gentle shadows',
-  '清晨窗边光':'early morning window light, soft directional glow',
-  '电影感侧逆光':'cinematic side-back light, rim light on hair and shoulders',
-  '棚拍柔光':'studio softbox lighting, controlled highlights',
-  '霓虹夜景':'neon night lighting, magenta and cyan reflections'
- },
- tone:{
-  '浅粉与奶油色':'pale pink and cream color palette, soft pastel harmony',
-  '冷白高级灰':'cool white and high-end grey palette, restrained contrast',
-  '暖金色':'warm golden tones, amber highlights',
-  '清新日系':'fresh Japanese color tones, airy whites, low saturation',
-  '高饱和梦幻色':'high-saturation dreamy colors, vivid but controlled'
- },
- narrative:{
-  '都市雨夜':'a rain-soaked city street at night, wet asphalt reflections, neon glow, solitary urban atmosphere',
-  '清晨窗边':'early morning beside a window, sheer curtains, quiet domestic atmosphere, dust motes in light',
-  '老巷午后':'an old alley in the afternoon, dappled sunlight through leaves, worn walls, nostalgic atmosphere',
-  '海边黄昏':'a seaside at dusk, warm golden-hour light, gentle waves, expansive sky',
-  '工作室肖像':'a quiet studio portrait setting, seamless backdrop, controlled soft light, minimal props',
-  '复古胶片':'a 1990s film photograph atmosphere, subtle grain, muted warm tones, analog nostalgia',
-  '东方庭院':'a traditional East Asian courtyard, wooden lattice, bamboo shadows, serene atmosphere',
-  '未来城市':'a futuristic cityscape, glass and steel, cool ambient light, cinematic scale, layered depth'
- },
- lens:{
-  '35mm 环境抓拍':'35mm lens, environmental candid framing, natural perspective, subject in context',
-  '50mm 人像':'50mm lens, natural portrait perspective, balanced composition',
-  '85mm 浅景深':'85mm lens, shallow depth of field, creamy bokeh, subject isolation',
-  '24mm 广角环境':'24mm wide-angle lens, dramatic perspective, strong environment context',
-  '135mm 长焦压缩':'135mm telephoto lens, compressed perspective, clean background',
-  '俯拍构图':'high-angle shot looking down, graphic composition',
-  '仰拍构图':'low-angle shot, heroic presence, upward perspective',
-  '侧逆光轮廓':'side-back lighting, glowing rim light, sculpted silhouette'
- },
- aesthetic:{
-  '日系清透':'Japanese airy photography style, clean whites, soft pastel tones, gentle contrast',
-  '电影感':'cinematic film still, anamorphic feel, dramatic lighting, rich shadows, filmic color',
-  '时尚编辑':'high-fashion editorial photography, refined styling, magazine quality, crisp detail',
-  '胶片颗粒':'analog film texture, fine grain, subtle halation, natural color',
-  '油画质感':'painterly texture, soft brushwork, rich color depth, classical atmosphere',
-  '赛博霓虹':'cyberpunk neon palette, magenta and cyan, wet reflections, futuristic mood',
-  '极简高级':'minimalist high-end aesthetic, negative space, muted palette, precise composition'
- },
- time:{
-  '自然光':'natural ambient light',
-  '晴天':'clear sunny daylight, crisp shadows',
-  '阴天':'overcast soft light, diffused shadows',
-  '雨天':'rainy atmosphere, wet surfaces, reflections',
-  '黄昏':'golden hour, warm low sun, long shadows',
-  '夜晚':'night scene, artificial light sources, deep shadows',
-  '雾晨':'misty morning, low visibility, soft gradients'
- }
+/* ===== 核心：按糖水机规则编译提示词 ===== */
+function compile(){
+  const idea=document.getElementById(&#x27;idea&#x27;).value.trim();
+  if(!idea){setStatus(&#x27;请先写一句创作方向&#x27;,&#x27;err&#x27;);return &#x27;&#x27;;}
+  const time=document.getElementById(&#x27;time&#x27;).value;
+  const light=document.getElementById(&#x27;light&#x27;).value;
+  const cam=document.getElementById(&#x27;cam&#x27;).value;
+  const line=[...lineSet][0]||&#x27;&#x27;;
+  const hair=[...hairSet][0]||&#x27;&#x27;;
+  const moodT=[...moodSet][0]||&#x27;&#x27;;
+  const mood=MOODS.find(m=&gt;m.t===moodT);
+  const anchors=document.getElementById(&#x27;anchors&#x27;).value.trim();
+
+  // 世界锚点：默认补足到“世界自己在运转”
+  let anchorList=anchors?anchors.split(/[,，、]+/).map(s=&gt;s.trim()).filter(Boolean):[];
+  if(anchorList.length&lt;6){
+    const seed=[&#x27;仍亮着的营业灯牌&#x27;,&#x27;带使用痕迹的木质柜台&#x27;,&#x27;墙角堆放的旧纸箱&#x27;,&#x27;半杯凉掉的茶&#x27;,&#x27;玻璃门上的水痕&#x27;,&#x27;远处漏下的光斑&#x27;,&#x27;一把收拢的湿伞&#x27;,&#x27;贴着褪色海报的墙面&#x27;];
+    anchorList=[...new Set([...anchorList,...seed])].slice(0,8);
+  }
+
+  const parts=[];
+  parts.push(`【画面主体】${idea}。`);
+  parts.push(`【世界锚点】场景留有真实使用痕迹，具名元素：${anchorList.join(&#x27;、&#x27;)}；至少三类仍在运转的日常系统（营业中的店、流动的空气与光、被使用过的器物），后景信息量≥前景+中景，人物只是进入这个世界而非被摆拍。`);
+  parts.push(`【时间·天气】${time}。`);
+  parts.push(`【光源】${light}，光有明确来处，亮面与暗面分明；最终只描述镜头能记录的东西。`);
+  parts.push(`【镜头·构图】${cam}；前景只做氛围不抢主体，文字（若有）附着于真实载体如招牌、书脊、纸页。`);
+  if(line) parts.push(`【身体线条】${line}（由服装与姿态自然呈现，不硬凹）。`);
+  if(hair) parts.push(`【发色】${hair}。`);
+  if(mood) parts.push(`【情绪】${moodT}——光线：${mood.light}；身体语言：${mood.pose}；画中道具：${mood.prop}。情绪由光线、姿态、道具三条线索共同承载，而非只写情绪词。`);
+  parts.push(`【禁令门禁】明亮健康的情绪边界，允许夜色、风雨与张力但不低俗；禁用 ${BANNED.slice(0,5).join(&#x27; / &#x27;)} 等无效质量标签。`);
+  let zh=parts.join(&#x27;\n&#x27;);
+
+  const lang=document.getElementById(&#x27;lang&#x27;).value;
+  if(lang===&#x27;en&#x27;){ zh=toEN(idea,time,light,cam,anchorList,mood); }
+  else if(lang===&#x27;both&#x27;){ zh=zh+&#x27;\n\n--- EN ---\n&#x27;+toEN(idea,time,light,cam,anchorList,mood); }
+
+  document.getElementById(&#x27;compiledBox&#x27;).textContent=zh;
+  setStatus(&#x27;已按糖水机规则编译 ✅ 可编辑后出图&#x27;,&#x27;ok&#x27;);
+  return zh;
+}
+function toEN(idea,time,light,cam,anchors,mood){
+  return `${idea}. ${time}; light from ${light}; ${cam}. A world that keeps running with the person removed — named details: ${anchors.join(&#x27;, &#x27;)}; signs of daily use, background carrying more than fore+mid ground. ${mood?`Mood conveyed through light (${mood.light}), body language (${mood.pose}) and prop (${mood.prop}).`:&#x27;&#x27;} Foreground for atmosphere only, no masterpiece/8k tags. Documentary-real, breathable, film still.`;
+}
+document.getElementById(&#x27;compileBtn&#x27;).onclick=compile;
+
+/* ===== 出图 ===== */
+const out=document.getElementById(&#x27;out&#x27;);const statusEl=document.getElementById(&#x27;status&#x27;);const genBtn=document.getElementById(&#x27;genBtn&#x27;);
+function setStatus(m,t){statusEl.textContent=m||&#x27;&#x27;;statusEl.className=&#x27;status&#x27;+(t?(&#x27; show &#x27;+t):&#x27;&#x27;);}
+function ratioSize(r){return {&#x27;3:4&#x27;:&#x27;960x1280&#x27;,&#x27;2:3&#x27;:&#x27;832x1248&#x27;,&#x27;1:1&#x27;:&#x27;1024x1024&#x27;,&#x27;16:9&#x27;:&#x27;1360x768&#x27;}[r]||&#x27;960x1280&#x27;;}
+
+async function generate(){
+  let prompt=document.getElementById(&#x27;compiledBox&#x27;).textContent.trim();
+  if(!prompt||prompt.startsWith(&#x27;点左侧&#x27;)){ prompt=compile(); }
+  if(!prompt){return;}
+  // 清洗：去掉中文方括号标签前缀，让生图模型更易读；并去无效标签
+  let clean=prompt.replace(/【[^】]*】/g,&#x27;&#x27;).replace(/\n+/g,&#x27; &#x27;).replace(/\s+/g,&#x27; &#x27;).trim();
+  BANNED.forEach(b=&gt;{clean=clean.replace(new RegExp(b,&#x27;gi&#x27;),&#x27;&#x27;);});
+  const num=+document.getElementById(&#x27;num&#x27;).value;
+  const ratio=document.getElementById(&#x27;ratio&#x27;).value;
+  genBtn.disabled=true;
+  out.innerHTML=&#x27;&lt;div class=&quot;spinner&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ph&quot;&gt;按糖水机配方出图中…&lt;/div&gt;&#x27;;
+  setStatus(&#x27;正在请求图片…&#x27;,&#x27;info&#x27;);
+  try{
+    if(document.getElementById(&#x27;preset&#x27;).value===&#x27;pollinations&#x27;){
+      const imgs=[];
+      for(let i=0;i&lt;num;i++){
+        const seed=Math.floor(Math.random()*1e9);const [w,h]=ratioSize(ratio).split(&#x27;x&#x27;);
+        imgs.push(`https://image.pollinations.ai/prompt/${encodeURIComponent(clean)}?width=${w}&amp;height=${h}&amp;seed=${seed}&amp;nologo=true&amp;model=flux`);
+      }
+      render(imgs);setStatus(&#x27;生成完成 ✅（免Key公共接口）&#x27;,&#x27;ok&#x27;);
+    }else{
+      const url=document.getElementById(&#x27;apiUrl&#x27;).value.trim();const key=document.getElementById(&#x27;apiKey&#x27;).value.trim();const model=document.getElementById(&#x27;model&#x27;).value.trim();
+      if(!url){setStatus(&#x27;请填写接口地址&#x27;,&#x27;err&#x27;);genBtn.disabled=false;return;}
+      const headers={&#x27;Content-Type&#x27;:&#x27;application/json&#x27;};if(key)headers[&#x27;Authorization&#x27;]=&#x27;Bearer &#x27;+key;
+      const res=await fetch(url,{method:&#x27;POST&#x27;,headers,body:JSON.stringify({model:model||undefined,prompt:clean,size:ratioSize(ratio),n:num})});
+      if(!res.ok)throw new Error(&#x27;HTTP &#x27;+res.status+&#x27; &#x27;+await res.text());
+      const data=await res.json();const imgs=(data.data||[]).map(d=&gt;d.url||(d.b64_json?(&#x27;data:image/png;base64,&#x27;+d.b64_json):null)).filter(Boolean);
+      if(!imgs.length)throw new Error(&#x27;接口未返回图片&#x27;);
+      render(imgs);setStatus(&#x27;生成完成 ✅&#x27;,&#x27;ok&#x27;);
+    }
+  }catch(e){out.innerHTML=&#x27;&lt;div class=&quot;ph&quot;&gt;&lt;div class=&quot;big&quot;&gt;😢&lt;/div&gt;生成失败&lt;br&gt;&lt;small&gt;&#x27;+e.message+&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;;setStatus(&#x27;失败：&#x27;+e.message,&#x27;err&#x27;);}
+  finally{genBtn.disabled=false;}
+}
+function render(urls){
+  out.innerHTML=urls.length===1?`&lt;img class=&quot;single&quot; src=&quot;${urls[0]}&quot;&gt;`:`&lt;div class=&quot;gallery&quot;&gt;${urls.map(u=&gt;`&lt;img src=&quot;${u}&quot;&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+  const acts=document.createElement(&#x27;div&#x27;);acts.className=&#x27;actions&#x27;;
+  urls.forEach((u,i)=&gt;{const b=document.createElement(&#x27;button&#x27;);b.className=&#x27;btn mini&#x27;;b.textContent=&#x27;⬇ 下载&#x27;+(urls.length&gt;1?&#x27; &#x27;+(i+1):&#x27;&#x27;);
+    b.onclick=()=&gt;{const a=document.createElement(&#x27;a&#x27;);a.href=u;a.download=&#x27;糖水机_&#x27;+(i+1)+&#x27;.png&#x27;;a.target=&#x27;_blank&#x27;;a.click();};acts.appendChild(b);});
+  out.appendChild(acts);
+}
+genBtn.onclick=generate;
+document.getElementById(&#x27;preset&#x27;).onchange=()=&gt;{
+  const c=document.getElementById(&#x27;preset&#x27;).value===&#x27;custom&#x27;;
+  document.getElementById(&#x27;customBox&#x27;).style.display=c?&#x27;block&#x27;:&#x27;none&#x27;;
+  document.getElementById(&#x27;modeBadge&#x27;).textContent=c?&#x27;自定义&#x27;:&#x27;免Key&#x27;;
 };
-
-function cleanText(raw){
- return String(raw||'')
-  .replace(/<script[\s\S]*?<\/script>/gi,' ')
-  .replace(/<style[\s\S]*?<\/style>/gi,' ')
-  .replace(/<[^>]+>/g,' ')
-  .replace(/&nbsp;/g,' ')
-  .replace(/&amp;/g,'&')
-  .replace(/```[\s\S]*?```/g,' ')
-  .replace(/[#>*`_~\-]{2,}/g,' ')
-  .replace(/\s+/g,' ')
-  .trim();
-}
-
-function makeDigest(text){
- const cleaned=cleanText(text);
- const zh=cleaned.match(/[\u4e00-\u9fa5，。；：、“”‘’！？（）\w\s]{20,}/g)||[];
- const en=cleaned.match(/[A-Za-z][A-Za-z0-9,\s\-'.]{20,}/g)||[];
- const picked=[...zh.slice(0,2),...en.slice(0,2)].join(' ');
- return cleanText(picked).slice(0,360);
-}
-
-function repoPromptHint(){
- if(!$('useRepoRules').checked||!repoRuleDigest)return '';
- return `Repository aesthetic rule summary: ${repoRuleDigest.slice(0,220)}.`;
-}
-
-function buildTangPrompt(){
- const base=$('prompt').value.trim();
- const cat=MAP.cat[activeCat]||activeCat;
- const pose=MAP.pose[activePose]||activePose;
- const light=MAP.light[$('light').value]||$('light').value;
- const tone=MAP.tone[$('tone').value]||$('tone').value;
- const narrative=MAP.narrative[$('narrative').value]||'';
- const lens=MAP.lens[$('lens').value]||'';
- const aesthetic=MAP.aesthetic[$('aesthetic').value]||'';
- const time=MAP.time[$('time').value]||'';
- const neg=$('negative').value.trim();
-
- const prefix='A cinematic photograph where the world exists before the lens. Grounded believable environment, layered narrative details, natural light logic, restrained color harmony.';
- const parts=[
-  prefix,
-  repoPromptHint(),
-  narrative?`Environment and narrative: ${narrative}.`:'',
-  `Subject: ${cat}; ${pose}.`,
-  `Lighting: ${light}; ${time}.`,
-  `Camera and lens: ${lens}.`,
-  `Color and aesthetic: ${tone}; ${aesthetic}.`,
-  base?`Additional scene notes: ${base}.`:'',
-  neg?`Avoid: ${neg}.`:''
- ].filter(Boolean);
- return parts.join(' ');
-}
-
-function autoTang(){
- if(!$('useTang').checked)return;
- if(tangDirty)return;
- $('tangPreview').value=buildTangPrompt();
- $('tangMeta').textContent=(repoLoaded?'已引用仓库规则摘要 · ':'尚未引用仓库文件 · ')+'原则：先让世界成立，再让镜头发生。';
-}
-
-function chips(id,cb){$(id).addEventListener('click',e=>{if(!e.target.classList.contains('chip'))return;$(id).querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');cb(e.target.textContent.trim());autoTang()})}
-chips('cats',v=>activeCat=v);chips('poses',v=>activePose=v);
-
-function status(t,p){$('status').textContent=t;if(p!==undefined)$('bar').style.width=Math.max(0,Math.min(100,p))+'%'}
-$('device').textContent='WebGPU：'+(navigator.gpu?'浏览器报告支持（仍需实际初始化验证）':'未检测到 navigator.gpu。当前浏览器可能不支持 WebGPU。');
-
-$('random').onclick=()=>{activePose=poses[Math.floor(Math.random()*poses.length)];$('poses').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent.trim()===activePose));autoTang();status('已选择：'+activePose)};
-$('clear').onclick=()=>{images.forEach(x=>URL.revokeObjectURL(x.url));images=[];render()};
-
-function render(){
- const g=$('gallery');g.innerHTML='';
- if(!images.length){g.innerHTML='<div class="empty">✧<br><br>还没有生成图片</div>';return}
- images.forEach((x,i)=>{
-  const box=document.createElement('div');box.className='item';
-  const im=document.createElement('img');im.src=x.url;
-  const meta=document.createElement('div');
-  const label=document.createElement('span');label.textContent=x.label;
-  const a=document.createElement('a');a.href=x.url;a.download=`studio18-${String(i+1).padStart(2,'0')}.png`;a.textContent='下载';
-  meta.append(label,a);box.append(im,meta);g.append(box);
- });
-}
-
-async function tryFetchText(url){
- const r=await fetch(url,{cache:'no-store'});
- if(!r.ok)throw new Error('HTTP '+r.status);
- return await r.text();
-}
-
-async function loadRepoRules(){
- if(repoLoading)return;
- repoLoading=true;
- $('repoStatus').textContent='正在读取仓库 '+REPO+' …';
- const found=[];
- let files=[];
-
- try{
-  const api=await tryFetchText(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
-  const data=JSON.parse(api);
-  if(Array.isArray(data.tree)){
-   files=data.tree
-    .filter(x=>x.type==='blob'&&/\.(md|txt|json|html?)$/i.test(x.path))
-    .map(x=>x.path)
-    .filter(p=>!/^\.github\//.test(p));
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="糖水机"></iframe>
+    <!-- 写真（内嵌） -->
+    <iframe class="panel" id="p2" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;写真风格图片生成器&lt;/title&gt;
+&lt;style&gt;
+  :root{
+    --bg:#0e0e12; --card:#17171f; --card2:#1e1e29; --line:#2a2a37;
+    --txt:#e8e8ee; --sub:#9a9aac; --pink:#ff6fae; --pink2:#ff9ec9;
+    --accent:#7c5cff; --ok:#3ddc97; --warn:#ffcc4d; --err:#ff6b6b;
+    --radius:16px;
   }
- }catch(e){}
-
- const uniq=[...new Set([...files.slice(0,12),...CANDIDATES])];
- const picked=uniq.slice(0,10);
-
- for(const p of picked){
-  const encoded=p.split('/').map(encodeURIComponent).join('/');
-  const urls=[
-   `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${encoded}`,
-   `./${encoded}`,
-   `https://raw.githubusercontent.com/${UPSTREAM}/main/${encoded}`
-  ];
-  let text='';
-  for(const u of urls){
-   try{ text=await tryFetchText(u); if(text&&text.trim())break; }catch(e){}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#2a1830 0%,transparent 60%),
+               radial-gradient(1000px 500px at -10% 20%,#1a1830 0%,transparent 55%),
+               var(--bg);
+    color:var(--txt);min-height:100vh;padding:16px;
   }
-  if(text&&text.trim()){
-   const cleaned=cleanText(text);
-   if(cleaned.length>40){
-    found.push({path:p,text:cleaned});
-   }
+  .wrap{max-width:1080px;margin:0 auto}
+  header{text-align:center;padding:22px 0 10px}
+  header h1{
+    font-size:24px;font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--pink2),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  if(found.length>=3)break;
- }
+  header p{color:var(--sub);font-size:13px;margin-top:6px}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+  }
+  .card h2{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+  label{display:block;font-size:12px;color:var(--sub);margin:10px 0 6px}
+  textarea,input,select{
+    width:100%;background:#12121a;border:1px solid var(--line);border-radius:10px;
+    color:var(--txt);padding:10px 12px;font-size:13px;font-family:inherit;outline:none;
+    transition:border-color .15s;
+  }
+  textarea{resize:vertical;min-height:88px;line-height:1.5}
+  textarea:focus,input:focus,select:focus{border-color:var(--accent)}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row&gt;*{flex:1;min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{
+    font-size:11px;padding:5px 10px;border-radius:20px;cursor:pointer;
+    background:#12121a;border:1px solid var(--line);color:var(--sub);transition:.15s;user-select:none;
+  }
+  .chip:hover{border-color:var(--pink)}
+  .chip.on{background:linear-gradient(90deg,var(--pink),var(--accent));color:#fff;border-color:transparent}
+  .btn{
+    width:100%;margin-top:14px;padding:12px;border:none;border-radius:12px;cursor:pointer;
+    font-size:14px;font-weight:700;color:#fff;
+    background:linear-gradient(90deg,var(--pink),var(--accent));
+    transition:transform .1s,opacity .2s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:500;margin-top:8px}
+  .adv{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .adv summary{cursor:pointer;font-size:12px;color:var(--sub);list-style:none}
+  .adv summary::-webkit-details-marker{display:none}
+  .adv[open] summary{margin-bottom:8px}
+  .hint{font-size:11px;color:var(--sub);line-height:1.6;margin-top:8px}
+  .hint a{color:var(--pink2)}
+  /* output */
+  .out{min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .ph{color:var(--sub);font-size:13px;text-align:center;line-height:1.7}
+  .ph .big{font-size:40px;margin-bottom:6px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .gallery img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+  .single{width:100%;border-radius:12px;border:1px solid var(--line)}
+  .spinner{
+    width:42px;height:42px;border:3px solid var(--line);border-top-color:var(--pink);
+    border-radius:50%;animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .status{font-size:12px;padding:8px 12px;border-radius:8px;width:100%;text-align:center;display:none}
+  .status.show{display:block}
+  .status.ok{background:rgba(61,220,151,.12);color:var(--ok);border:1px solid rgba(61,220,151,.3)}
+  .status.err{background:rgba(255,107,107,.12);color:var(--err);border:1px solid rgba(255,107,107,.3)}
+  .status.info{background:rgba(124,92,255,.12);color:var(--pink2);border:1px solid rgba(124,92,255,.3)}
+  .actions{display:flex;gap:8px;width:100%;margin-top:4px}
+  .actions .btn{margin-top:0;font-size:12px;padding:8px}
+  .badge{font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(61,220,151,.15);color:var(--ok);margin-left:auto}
+  .badge.off{background:rgba(255,204,77,.15);color:var(--warn)}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;header&gt;
+    &lt;h1&gt;✦ 写真风格图片生成器&lt;/h1&gt;
+    &lt;p&gt;输入描述 → 一键生成 · 无需自备 Key 即可试用&lt;/p&gt;
+  &lt;/header&gt;
 
- if(!found.length){
-  repoLoaded=false;repoRuleDigest='';
-  $('repoStatus').textContent='未能读取仓库文件。\n请确认：\n1. 已通过 GitHub Pages 或本地 HTTP 服务打开本页；\n2. 仓库为公开仓库；\n3. 仓库 main 分支存在 README.md 或糖水机规则文件。\n当前会退回本地内置糖水机规则。';
-  repoLoading=false;autoTang();return;
- }
+  &lt;div class=&quot;layout&quot;&gt;
+    &lt;!-- 左：控制面板 --&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;生成设置&lt;/h2&gt;
 
- repoRulesText=found.map(x=>`【${x.path}】\n${x.text}`).join('\n\n');
- repoRuleDigest=makeDigest(repoRulesText);
- repoLoaded=true;
- const list=found.map(x=>x.path).join('、');
- $('repoStatus').textContent=`已引用仓库文件：${list}\n提取规则摘要：${repoRuleDigest.slice(0,180)}${repoRuleDigest.length>180?'…':''}`;
- repoLoading=false;
- tangDirty=false;
- autoTang();
-}
+      &lt;label&gt;画面描述（Prompt）&lt;/label&gt;
+      &lt;textarea id=&quot;prompt&quot;&gt;真人写真，一位绝色美人，勾魂摄魄的双眼，黑色瞳孔，冷白皮，大长腿，粉色系穿搭，修长大腿，美脚，专业摄影棚灯光，高清写实，电影质感&lt;/textarea&gt;
 
-$('fetchRepo').onclick=loadRepoRules;
+      &lt;div class=&quot;chips&quot; id=&quot;styleChips&quot;&gt;&lt;/div&gt;
 
-$('buildTang').onclick=()=>{tangDirty=false;$('tangPreview').value=buildTangPrompt();status('糖水机提示词已刷新。');};
-$('tangPreview').addEventListener('input',()=>{tangDirty=true});
-$('useTang').addEventListener('change',()=>{if($('useTang').checked){tangDirty=false;autoTang();}});
-$('useRepoRules').addEventListener('change',()=>{tangDirty=false;autoTang();});
+      &lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;
+        &lt;div&gt;
+          &lt;label&gt;画幅&lt;/label&gt;
+          &lt;select id=&quot;ratio&quot;&gt;
+            &lt;option value=&quot;2:3&quot;&gt;竖版 2:3（写真）&lt;/option&gt;
+            &lt;option value=&quot;3:4&quot;&gt;竖版 3:4&lt;/option&gt;
+            &lt;option value=&quot;1:1&quot;&gt;方形 1:1&lt;/option&gt;
+            &lt;option value=&quot;16:9&quot;&gt;横版 16:9&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;label&gt;生成数量&lt;/label&gt;
+          &lt;select id=&quot;num&quot;&gt;
+            &lt;option&gt;1&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;option selected&gt;4&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
 
-['narrative','lens','aesthetic','time','light','tone','negative','prompt'].forEach(id=>{
- const el=$(id);if(!el)return;
- el.addEventListener('input',()=>{tangDirty=false;autoTang()});
- el.addEventListener('change',()=>{tangDirty=false;autoTang()});
+      &lt;details class=&quot;adv&quot;&gt;
+        &lt;summary&gt;⚙ 接口设置（可选 · 默认免 Key 公共接口）&lt;/summary&gt;
+        &lt;label&gt;接口预设&lt;/label&gt;
+        &lt;select id=&quot;preset&quot;&gt;
+          &lt;option value=&quot;pollinations&quot;&gt;Pollinations（免Key·默认）&lt;/option&gt;
+          &lt;option value=&quot;custom&quot;&gt;自定义 URL（OpenAI 兼容）&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;div id=&quot;customBox&quot; style=&quot;display:none;margin-top:8px&quot;&gt;
+          &lt;label&gt;接口地址&lt;/label&gt;
+          &lt;input id=&quot;apiUrl&quot; placeholder=&quot;https://your-api/v1/images/generations&quot;&gt;
+          &lt;label&gt;API Key（留空则不发送）&lt;/label&gt;
+          &lt;input id=&quot;apiKey&quot; type=&quot;password&quot; placeholder=&quot;sk-...（可选）&quot;&gt;
+          &lt;label&gt;模型名&lt;/label&gt;
+          &lt;input id=&quot;model&quot; placeholder=&quot;gpt-image-1 / flux ...&quot;&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;hint&quot;&gt;
+          默认使用公共免费接口，无需任何 Key，但速度/稳定性受限、不适合高频使用。&lt;br&gt;
+          若要更高质量，可在“自定义 URL”填入任意 OpenAI 兼容图生图接口并加上自己的 Key。
+        &lt;/p&gt;
+      &lt;/details&gt;
+
+      &lt;button class=&quot;btn&quot; id=&quot;genBtn&quot;&gt;✨ 生成图片&lt;/button&gt;
+      &lt;button class=&quot;btn ghost&quot; id=&quot;randBtn&quot;&gt;🎲 随机灵感描述&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 右：结果区 --&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;生成结果 &lt;span class=&quot;badge&quot; id=&quot;modeBadge&quot;&gt;免Key&lt;/span&gt;&lt;/h2&gt;
+      &lt;div class=&quot;out&quot; id=&quot;out&quot;&gt;
+        &lt;div class=&quot;ph&quot;&gt;
+          &lt;div class=&quot;big&quot;&gt;🖼️&lt;/div&gt;
+          填好描述，点击「生成图片」&lt;br&gt;图片会显示在这里
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p class=&quot;hint&quot; style=&quot;text-align:center;margin:18px 0&quot;&gt;
+    提示：这是一个纯前端静态页面，可直接在浏览器打开。默认免费接口由第三方公共服务的支持，仅用于体验。
+  &lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+/* ---------- 风格标签 ---------- */
+const STYLES = [
+  {t:&#x27;写真写实&#x27;, p:&#x27;专业摄影棚灯光，高清写实，电影质感，8K&#x27;},
+  {t:&#x27;冷白皮高级感&#x27;, p:&#x27;冷白皮，通透肤质，高级冷调打光&#x27;},
+  {t:&#x27;日系清新&#x27;, p:&#x27;日系清新风格，柔和自然光，浅景深&#x27;},
+  {t:&#x27;赛博霓虹&#x27;, p:&#x27;赛博朋克霓虹灯光，紫粉色调，未来感&#x27;},
+  {t:&#x27;复古胶片&#x27;, p:&#x27;复古胶片质感，颗粒感，暖色调&#x27;},
+  {t:&#x27;棚拍硬光&#x27;, p:&#x27;影棚硬光，轮廓分明，杂志封面感&#x27;},
+  {t:&#x27;柔光梦幻&#x27;, p:&#x27;柔光梦幻，朦胧氛围，光晕&#x27;},
+  {t:&#x27;黑白艺术&#x27;, p:&#x27;黑白艺术摄影，高对比，强光影&#x27;},
+];
+const chipBox = document.getElementById(&#x27;styleChips&#x27;);
+const activeStyles = new Set();
+STYLES.forEach(s=&gt;{
+  const el=document.createElement(&#x27;span&#x27;);
+  el.className=&#x27;chip&#x27;;el.textContent=s.t;
+  el.onclick=()=&gt;{
+    if(activeStyles.has(s.t)){activeStyles.delete(s.t);el.classList.remove(&#x27;on&#x27;);}
+    else{activeStyles.add(s.t);el.classList.add(&#x27;on&#x27;);}
+  };
+  chipBox.appendChild(el);
 });
 
-autoTang();
-loadRepoRules().catch(()=>{});
-
-$('load').onclick=async()=>{
- const b=$('load');b.disabled=true;
- try{
-  status('正在载入浏览器生图组件……');
-  const mod=await import('https://esm.sh/web-txt2img@0.3.1');
-  const Client=mod.Txt2ImgWorkerClient;
-  if(!Client)throw new Error('未找到 Txt2ImgWorkerClient 导出。');
-  client=Client.createDefault();
-  const caps=await client.detect();
-  $('device').textContent='WebGPU：'+(caps.webgpu?'可用':'不可用')+'；WASM：'+(caps.wasm?'可用':'不可用');
-  if(!caps.webgpu)throw new Error('当前浏览器或设备没有可用 WebGPU。请尝试桌面 Chrome / Edge。');
-  status('正在下载并初始化 SD-Turbo 模型。首次下载约需数 GB，请保持页面打开……',0);
-  const loaded=await client.load('sd-turbo',{backendPreference:['webgpu']},p=>{status('模型下载 / 初始化中：'+(p.message||'')+(p.pct!=null?' '+p.pct+'%':''),p.pct??0)});
-  if(!loaded?.ok)throw new Error(loaded?.message||'模型加载失败');
-  $('generate').disabled=false;status('模型已就绪。现在可以开始生成。',100);
- }catch(e){status('模型加载失败：'+e.message+'\n请确认网络可访问模型文件、浏览器支持 WebGPU，并使用安全上下文（HTTPS 或 localhost）。');client=null}
- finally{b.disabled=false}
+/* ---------- 随机灵感 ---------- */
+const INSPIRE=[
+  &#x27;真人写真，绝色美人，勾魂摄魄双眼，窗边侧光，白色衬衫，自然长发，电影感&#x27;,
+  &#x27;时尚大片，冷白皮模特，红唇，硬光棚拍，黑色吊带，杂志封面构图&#x27;,
+  &#x27;日系少女，樱花树下，粉色连衣裙，柔光浅景深，回眸一笑&#x27;,
+  &#x27;赛博都市夜景，霓虹紫粉光，皮衣质感，湿发，酷飒眼神&#x27;,
+  &#x27;复古胶片人像，海边黄昏，白色长裙，逆光发丝，颗粒感&#x27;,
+  &#x27;高级灰调棚拍，冷白皮，极简背景，宝石蓝眼影，冷艳气场&#x27;,
+];
+document.getElementById(&#x27;randBtn&#x27;).onclick=()=&gt;{
+  document.getElementById(&#x27;prompt&#x27;).value=INSPIRE[Math.floor(Math.random()*INSPIRE.length)];
 };
 
-$('stop').onclick=()=>{stopFlag=true;status('正在停止后续批量任务……')};
+/* ---------- 预设切换 ---------- */
+const preset=document.getElementById(&#x27;preset&#x27;);
+const customBox=document.getElementById(&#x27;customBox&#x27;);
+const modeBadge=document.getElementById(&#x27;modeBadge&#x27;);
+preset.onchange=()=&gt;{
+  const c=preset.value===&#x27;custom&#x27;;
+  customBox.style.display=c?&#x27;block&#x27;:&#x27;none&#x27;;
+  modeBadge.textContent=c?&#x27;自定义&#x27;:&#x27;免Key&#x27;;
+  modeBadge.classList.toggle(&#x27;off&#x27;,c);
+};
 
-$('generate').onclick=async()=>{
- if(!client)return;
- const n=Number($('count').value);
- const btn=$('generate');btn.disabled=true;$('stop').disabled=false;stopFlag=false;
- const neg=$('negative').value.trim();
+/* ---------- 状态 ---------- */
+const out=document.getElementById(&#x27;out&#x27;);
+const statusEl=document.getElementById(&#x27;status&#x27;);
+const genBtn=document.getElementById(&#x27;genBtn&#x27;);
+function setStatus(msg,type){
+  statusEl.textContent=msg||&#x27;&#x27;;
+  statusEl.className=&#x27;status&#x27;+(type?(&#x27; show &#x27;+type):&#x27;&#x27;);
+}
+function buildPrompt(){
+  let p=document.getElementById(&#x27;prompt&#x27;).value.trim();
+  const extra=[...activeStyles].map(t=&gt;STYLES.find(s=&gt;s.t===t).p);
+  if(extra.length) p+=&#x27;，&#x27;+extra.join(&#x27;，&#x27;);
+  return p;
+}
+function ratioSize(r){
+  const map={&#x27;2:3&#x27;:&#x27;832x1248&#x27;,&#x27;3:4&#x27;:&#x27;960x1280&#x27;,&#x27;1:1&#x27;:&#x27;1024x1024&#x27;,&#x27;16:9&#x27;:&#x27;1360x768&#x27;};
+  return map[r]||&#x27;832x1248&#x27;;
+}
 
- let basePrompt;
- if($('useTang').checked){
-  let tp=$('tangPreview').value.trim();
-  if(!tp||!tangDirty){tp=buildTangPrompt();$('tangPreview').value=tp;}
-  basePrompt=tp;
-  if(neg&&!basePrompt.includes('Avoid:'))basePrompt+=` Avoid: ${neg}.`;
- }else{
-  basePrompt=[
-   `An adult fictional character.`,
-   `Category: ${activeCat}.`,
-   `Pose and framing: ${activePose}.`,
-   `Lighting: ${$('light').value}.`,
-   `Color palette: ${$('tone').value}.`,
-   $('prompt').value.trim(),
-   neg?`Avoid: ${neg}.`:''
-  ].filter(Boolean).join(' ');
- }
+/* ---------- 生成 ---------- */
+async function generate(){
+  const prompt=buildPrompt();
+  if(!prompt){setStatus(&#x27;请先输入画面描述&#x27;,&#x27;err&#x27;);return;}
+  const num=+document.getElementById(&#x27;num&#x27;).value;
+  const ratio=document.getElementById(&#x27;ratio&#x27;).value;
+  genBtn.disabled=true;
+  out.innerHTML=&#x27;&lt;div class=&quot;spinner&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ph&quot;&gt;生成中，请稍候…&lt;/div&gt;&#x27;;
+  setStatus(&#x27;正在请求图片…&#x27;,&#x27;info&#x27;);
 
- try{
-  for(let i=0;i<n;i++){
-   if(stopFlag)break;
-   const seedRaw=$('seed').value;
-   const seed=seedRaw===''?Math.floor(Math.random()*2147483647):(Number(seedRaw)+i);
-   status(`正在生成第 ${i+1}/${n} 张……`,i/n*100);
-   const {promise}=client.generate({prompt:basePrompt,seed},e=>{if(e.phase)status(`第 ${i+1}/${n} 张：${e.phase}`,i/n*100)});
-   const result=await promise;
-   if(!result.ok)throw new Error(result.message||result.reason||'生成失败');
-   const url=URL.createObjectURL(result.blob);
-   images.unshift({url,label:`${activeCat} · ${activePose}`});
-   render();
-   status(`已完成 ${i+1}/${n} 张。`,(i+1)/n*100);
+  try{
+    if(preset.value===&#x27;pollinations&#x27;){
+      // 免Key公共接口：直接用 URL 取图
+      const imgs=[];
+      for(let i=0;i&lt;num;i++){
+        const seed=Math.floor(Math.random()*1e9);
+        const [w,h]=ratioSize(ratio).split(&#x27;x&#x27;);
+        const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&amp;height=${h}&amp;seed=${seed}&amp;nologo=true&amp;model=flux`;
+        imgs.push(url);
+      }
+      renderImages(imgs);
+      setStatus(&#x27;生成完成 ✅（免Key公共接口）&#x27;,&#x27;ok&#x27;);
+    }else{
+      // OpenAI 兼容自定义接口
+      const url=document.getElementById(&#x27;apiUrl&#x27;).value.trim();
+      const key=document.getElementById(&#x27;apiKey&#x27;).value.trim();
+      const model=document.getElementById(&#x27;model&#x27;).value.trim();
+      if(!url){setStatus(&#x27;请填写接口地址&#x27;,&#x27;err&#x27;);genBtn.disabled=false;return;}
+      const headers={&#x27;Content-Type&#x27;:&#x27;application/json&#x27;};
+      if(key) headers[&#x27;Authorization&#x27;]=&#x27;Bearer &#x27;+key;
+      const res=await fetch(url,{
+        method:&#x27;POST&#x27;,headers,
+        body:JSON.stringify({model:model||undefined,prompt,size:ratioSize(ratio),n:num})
+      });
+      if(!res.ok) throw new Error(&#x27;HTTP &#x27;+res.status+&#x27; &#x27;+await res.text());
+      const data=await res.json();
+      const imgs=(data.data||[]).map(d=&gt;d.url||(d.b64_json?(&#x27;data:image/png;base64,&#x27;+d.b64_json):null)).filter(Boolean);
+      if(!imgs.length) throw new Error(&#x27;接口未返回图片&#x27;);
+      renderImages(imgs);
+      setStatus(&#x27;生成完成 ✅&#x27;,&#x27;ok&#x27;);
+    }
+  }catch(e){
+    out.innerHTML=&#x27;&lt;div class=&quot;ph&quot;&gt;&lt;div class=&quot;big&quot;&gt;😢&lt;/div&gt;生成失败&lt;br&gt;&lt;small&gt;&#x27;+e.message+&#x27;&lt;/small&gt;&lt;/div&gt;&#x27;;
+    setStatus(&#x27;失败：&#x27;+e.message,&#x27;err&#x27;);
+  }finally{
+    genBtn.disabled=false;
   }
-  if(stopFlag)status(`已停止。当前完成 ${images.length} 张。`);
-  else status(`批量任务完成：本次请求 ${n} 张。`,100);
- }catch(e){status('生成中断：'+e.message)}
- finally{btn.disabled=false;$('stop').disabled=true}
-};
+}
+function renderImages(urls){
+  if(urls.length===1){
+    out.innerHTML=&#x27;&lt;img class=&quot;single&quot; src=&quot;&#x27;+urls[0]+&#x27;&quot; alt=&quot;生成结果&quot;&gt;&#x27;;
+  }else{
+    out.innerHTML=&#x27;&lt;div class=&quot;gallery&quot;&gt;&#x27;+urls.map(u=&gt;&#x27;&lt;img src=&quot;&#x27;+u+&#x27;&quot; alt=&quot;生成结果&quot;&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  }
+  // 下载按钮
+  const acts=document.createElement(&#x27;div&#x27;);
+  acts.className=&#x27;actions&#x27;;
+  urls.forEach((u,i)=&gt;{
+    const b=document.createElement(&#x27;button&#x27;);
+    b.className=&#x27;btn&#x27;;b.textContent=&#x27;⬇ 下载&#x27;+(urls.length&gt;1?(&#x27; &#x27;+(i+1)):&#x27;&#x27;);
+    b.onclick=()=&gt;{const a=document.createElement(&#x27;a&#x27;);a.href=u;a.download=&#x27;写真_&#x27;+(i+1)+&#x27;.png&#x27;;a.target=&#x27;_blank&#x27;;a.click();};
+    acts.appendChild(b);
+  });
+  out.appendChild(acts);
+}
+genBtn.onclick=generate;
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" title="写真生成器"></iframe>
+  </div>
+
+<script>
+  function go(t){
+    document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.t===t));
+    document.getElementById('home').classList.toggle('on',t==='home');
+    document.querySelectorAll('.panel').forEach(e=>e.classList.toggle('on',e.id===t));
+  }
+  document.querySelectorAll('.tab').forEach(e=>e.addEventListener('click',()=>go(e.dataset.t)));
 </script>
-</body></html>
+</body>
+</html>
