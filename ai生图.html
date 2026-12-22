@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a">
+<title>Studio 18+ · 仓库引用 Tongseoi-Machine · 本地 AI 创作</title>
+<style>
+:root{--bg:#100f18;--card:#1b1a28;--line:#343247;--text:#f5f1fa;--muted:#aaa5b8;--pink:#ff83bd;--violet:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#3a2344 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}
+header{padding:17px 4vw;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;background:#100f18df;position:sticky;top:0;z-index:3;backdrop-filter:blur(14px)}.logo{font-weight:900;font-size:20px}.logo b{color:var(--pink)}.tag{border:1px solid #ff83bd66;color:#ffd4e8;padding:4px 10px;border-radius:30px;font-size:12px}
+main{max-width:1400px;margin:auto;padding:25px 3vw 60px}.hero h1{font-size:clamp(26px,4vw,38px);margin:0}.hero p{color:var(--muted);margin:6px 0 22px}.grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:18px;align-items:start}.card{background:linear-gradient(145deg,#201e2d,#171621);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h2{font-size:18px;margin:0 0 15px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;color:#ddd7e9;margin-bottom:6px}.field textarea,.field select,.field input{width:100%;background:#11101a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;outline:none}.field textarea{min-height:116px;resize:vertical}.field :focus{border-color:var(--pink)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:#292638;color:#e4deed;border-radius:30px;padding:7px 10px;font-size:12px}.chip.active{border-color:var(--pink);background:#48283e;color:#ffd5e8}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:750;background:linear-gradient(110deg,var(--pink),var(--violet));color:#1b1220}button.alt{background:#292638;border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed}.status{margin-top:13px;padding:11px;border-radius:10px;background:#11101a;border:1px solid var(--line);color:var(--muted);font-size:13px;white-space:pre-wrap}.progress{height:8px;background:#302d40;border-radius:9px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .2s}.note{background:#11101a;border:1px solid var(--line);padding:11px;border-radius:10px;color:var(--muted);font-size:12px;margin-top:13px}.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}.item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#11101a}.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.item div{padding:8px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:5px}.item a{color:#ffc4df;text-decoration:none}.empty{grid-column:1/-1;text-align:center;border:1px dashed #514b63;border-radius:12px;padding:42px 15px;color:var(--muted)}details{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}summary{cursor:pointer;font-weight:700}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#777184;font-size:12px;padding:22px}@media(max-width:850px){.grid{grid-template-columns:1fr}}@media(max-width:500px){.row{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}
+.tangbox{border:1px solid #ff83bd44;background:#15131f;border-radius:12px;padding:12px;margin:14px 0}
+.tangbox summary{color:#ffd4e8}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:#ddd7e9}
+.switch input{width:auto;padding:0;margin:0}
+.tang-preview{min-height:150px!important;font-size:12px;line-height:1.5}
+.tang-meta{font-size:11px;color:#8d879d;margin-top:6px}
+.repo-status{font-size:12px;color:#ffd4e8;background:#11101a;border:1px solid #ff83bd44;border-radius:10px;padding:10px;margin-top:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ Studio <b>18+</b></div><div class="tag">仓库引用 · Tongseoi-Machine</div></header>
+<main>
+<div class="hero"><h1>本地 AI 图片创作工作台</h1><p>模型在浏览器中运行；首次使用需联网下载模型。页面会直接引用仓库 <b>chen242643-cyber/tongseoi-machine</b> 中的糖水机规则。</p></div>
+<div class="grid">
+<section class="card">
+<h2>创作设置</h2>
+<div class="field"><label>画面描述（建议简短、具体；英文效果更好）</label><textarea id="prompt">一位成年女性角色，长发，精致自然的五官，浅粉色时尚服装，优雅自然的姿势，柔和室内光，真实细腻的摄影质感，浅景深，高细节。</textarea></div>
+<div class="field"><label>创作分类</label><div class="chips" id="cats"><button class="chip active">真人写真</button><button class="chip">动漫风格</button><button class="chip">奇幻角色</button><button class="chip">时尚大片</button><button class="chip">艺术人像</button></div></div>
+<div class="field"><label>姿势 / 构图</label><div class="chips" id="poses"><button class="chip active">自然站姿</button><button class="chip">坐姿</button><button class="chip">侧身回眸</button><button class="chip">行走抓拍</button><button class="chip">全身构图</button><button class="chip">半身特写</button><button class="chip">倚靠窗边</button><button class="chip">回头微笑</button></div></div>
+<div class="row">
+<div class="field"><label>光线</label><select id="light"><option>柔和自然室内光</option><option>清晨窗边光</option><option>电影感侧逆光</option><option>棚拍柔光</option><option>霓虹夜景</option></select></div>
+<div class="field"><label>色调</label><select id="tone"><option>浅粉与奶油色</option><option>冷白高级灰</option><option>暖金色</option><option>清新日系</option><option>高饱和梦幻色</option></select></div>
+</div>
+
+<details class="tangbox" open>
+<summary>糖水机美学引擎 · 直接引用仓库规则</summary>
+
+<div class="field">
+  <label class="switch"><input type="checkbox" id="useTang" checked> 启用糖水机美学与叙事秩序</label>
+  <label class="switch" style="margin-top:8px"><input type="checkbox" id="useRepoRules" checked> 注入仓库内 Tongseoi-Machine 规则摘要</label>
+</div>
+
+<div class="btns">
+  <button class="alt" id="fetchRepo">读取仓库糖水机规则</button>
+  <a href="https://github.com/chen242643-cyber/tongseoi-machine" target="_blank" rel="noopener" style="align-self:center;color:#ffc4df;font-size:12px">打开仓库</a>
+</div>
+<div class="repo-status" id="repoStatus">尚未读取仓库。点击“读取仓库糖水机规则”，或直接生成时自动尝试。</div>
+
+<div class="row" style="margin-top:12px">
+<div class="field"><label>叙事母题</label><select id="narrative">
+<option>都市雨夜</option><option>清晨窗边</option><option>老巷午后</option><option>海边黄昏</option>
+<option>工作室肖像</option><option>复古胶片</option><option>东方庭院</option><option>未来城市</option>
+</select></div>
+<div class="field"><label>镜头语言</label><select id="lens">
+<option>35mm 环境抓拍</option><option>50mm 人像</option><option>85mm 浅景深</option><option>24mm 广角环境</option>
+<option>135mm 长焦压缩</option><option>俯拍构图</option><option>仰拍构图</option><option>侧逆光轮廓</option>
+</select></div>
+</div>
+<div class="row">
+<div class="field"><label>美学风格</label><select id="aesthetic">
+<option>日系清透</option><option>电影感</option><option>时尚编辑</option><option>胶片颗粒</option>
+<option>油画质感</option><option>赛博霓虹</option><option>极简高级</option>
+</select></div>
+<div class="field"><label>时间 / 天气</label><select id="time">
+<option>自然光</option><option>晴天</option><option>阴天</option><option>雨天</option>
+<option>黄昏</option><option>夜晚</option><option>雾晨</option>
+</select></div>
+</div>
+
+<div class="field"><label>糖水机提示词预览（可手动微调）</label><textarea id="tangPreview" class="tang-preview"></textarea><div class="tang-meta" id="tangMeta">原则：先让世界成立，再让镜头发生。</div></div>
+<div class="btns"><button class="alt" id="buildTang">刷新糖水机提示词</button></div>
+<div class="note">SD-Turbo 的 CLIP 提示词窗口很短，所以不会把整篇仓库文档直接塞进去，而是从仓库文件里提取核心规则摘要，再与选项合并成简短英文提示词。</div>
+</details>
+
+<div class="row">
+<div class="field"><label>生成数量（最多 30 张）</label><select id="count"><option>1</option><option>2</option><option>4</option><option>6</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+<div class="field"><label>随机种子</label><input id="seed" type="number" placeholder="自动随机"></div>
+</div>
+<div class="field"><label>负面提示词（可选）</label><input id="negative" placeholder="低清晰度、模糊、畸形手指、文字、水印"></div>
+<div class="btns"><button id="load">① 加载本地模型</button><button id="generate" disabled>② 开始生成</button><button class="alt" id="stop" disabled>停止</button><button class="alt" id="random">随机姿势</button></div>
+<div class="progress"><i id="bar"></i></div><div class="status" id="status">尚未加载模型。模型为 SD-Turbo，首次下载可能需要数 GB 存储空间和较长时间。</div>
+<details><summary>设备与模型状态</summary><p class="small" id="device">正在检测设备能力……</p><p class="small">当前模型：SD-Turbo（浏览器 WebGPU 推理，固定 512×512）。该轻量模型适合快速体验，效果不等同于大型桌面扩散模型。</p></details>
+<div class="note">重要：此方案不需要 API Key 或你自己的服务器，但首次下载模型需要互联网与数 GB 空间。需要支持 WebGPU 的浏览器和兼容 GPU。iPhone / iPad Safari 可能不支持或无法承载模型；若检测失败，请换用较新的桌面版 Chrome 或 Edge。</div>
+</section>
+<section class="card">
+<div class="headrow"><div><h2 style="margin:0">作品图库</h2><div class="small">图片在本次页面会话中展示，可逐张下载。</div></div><button class="alt" id="clear">清空图库</button></div>
+<div class="gallery" id="gallery"><div class="empty">✧<br><br>还没有生成图片</div></div>
+</section>
+</div>
+</main>
+<footer>Studio 18+ · 浏览器本地推理 · 仓库引用 Tongseoi-Machine · 请遵守法律、模型许可与他人肖像权</footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+let client=null,activeCat='真人写真',activePose='自然站姿',stopFlag=false,images=[],tangDirty=false;
+let repoRulesText='',repoRuleDigest='',repoLoaded=false,repoLoading=false;
+
+const REPO='chen242643-cyber/tongseoi-machine';
+const BRANCH='main';
+const UPSTREAM='Slevin-Wong/Tongseoi-Machine';
+const CANDIDATES=[
+ 'README.md','Tongseoi-Machine.md','Tongseoi Machine.md','tongseoi.md',
+ 'SKILL.md','skill.md','prompt.md','rules.md','docs/README.md'
+];
+
+const poses=['自然站姿','坐姿','侧身回眸','行走抓拍','全身构图','半身特写','倚靠窗边','回头微笑'];
+
+const MAP={
+ cat:{
+  '真人写真':'realistic portrait photography of an adult woman, natural skin texture, refined facial features',
+  '动漫风格':'anime illustration style, clean line art, expressive eyes, cel-shaded lighting',
+  '奇幻角色':'fantasy character concept art, elaborate costume, otherworldly atmosphere',
+  '时尚大片':'high-fashion editorial photography, styled wardrobe, confident presence',
+  '艺术人像':'fine art portrait photography, expressive mood, gallery-quality composition'
+ },
+ pose:{
+  '自然站姿':'standing naturally, relaxed posture',
+  '坐姿':'seated pose, relaxed body language',
+  '侧身回眸':'side profile turning back over the shoulder, elegant neck line',
+  '行走抓拍':'walking candid shot, natural motion',
+  '全身构图':'full-body composition, complete outfit visible',
+  '半身特写':'half-body close-up, focus on face and upper body',
+  '倚靠窗边':'leaning beside a window, soft window light',
+  '回头微笑':'looking back with a gentle smile, warm expression'
+ },
+ light:{
+  '柔和自然室内光':'soft natural indoor light, gentle shadows',
+  '清晨窗边光':'early morning window light, soft directional glow',
+  '电影感侧逆光':'cinematic side-back light, rim light on hair and shoulders',
+  '棚拍柔光':'studio softbox lighting, controlled highlights',
+  '霓虹夜景':'neon night lighting, magenta and cyan reflections'
+ },
+ tone:{
+  '浅粉与奶油色':'pale pink and cream color palette, soft pastel harmony',
+  '冷白高级灰':'cool white and high-end grey palette, restrained contrast',
+  '暖金色':'warm golden tones, amber highlights',
+  '清新日系':'fresh Japanese color tones, airy whites, low saturation',
+  '高饱和梦幻色':'high-saturation dreamy colors, vivid but controlled'
+ },
+ narrative:{
+  '都市雨夜':'a rain-soaked city street at night, wet asphalt reflections, neon glow, solitary urban atmosphere',
+  '清晨窗边':'early morning beside a window, sheer curtains, quiet domestic atmosphere, dust motes in light',
+  '老巷午后':'an old alley in the afternoon, dappled sunlight through leaves, worn walls, nostalgic atmosphere',
+  '海边黄昏':'a seaside at dusk, warm golden-hour light, gentle waves, expansive sky',
+  '工作室肖像':'a quiet studio portrait setting, seamless backdrop, controlled soft light, minimal props',
+  '复古胶片':'a 1990s film photograph atmosphere, subtle grain, muted warm tones, analog nostalgia',
+  '东方庭院':'a traditional East Asian courtyard, wooden lattice, bamboo shadows, serene atmosphere',
+  '未来城市':'a futuristic cityscape, glass and steel, cool ambient light, cinematic scale, layered depth'
+ },
+ lens:{
+  '35mm 环境抓拍':'35mm lens, environmental candid framing, natural perspective, subject in context',
+  '50mm 人像':'50mm lens, natural portrait perspective, balanced composition',
+  '85mm 浅景深':'85mm lens, shallow depth of field, creamy bokeh, subject isolation',
+  '24mm 广角环境':'24mm wide-angle lens, dramatic perspective, strong environment context',
+  '135mm 长焦压缩':'135mm telephoto lens, compressed perspective, clean background',
+  '俯拍构图':'high-angle shot looking down, graphic composition',
+  '仰拍构图':'low-angle shot, heroic presence, upward perspective',
+  '侧逆光轮廓':'side-back lighting, glowing rim light, sculpted silhouette'
+ },
+ aesthetic:{
+  '日系清透':'Japanese airy photography style, clean whites, soft pastel tones, gentle contrast',
+  '电影感':'cinematic film still, anamorphic feel, dramatic lighting, rich shadows, filmic color',
+  '时尚编辑':'high-fashion editorial photography, refined styling, magazine quality, crisp detail',
+  '胶片颗粒':'analog film texture, fine grain, subtle halation, natural color',
+  '油画质感':'painterly texture, soft brushwork, rich color depth, classical atmosphere',
+  '赛博霓虹':'cyberpunk neon palette, magenta and cyan, wet reflections, futuristic mood',
+  '极简高级':'minimalist high-end aesthetic, negative space, muted palette, precise composition'
+ },
+ time:{
+  '自然光':'natural ambient light',
+  '晴天':'clear sunny daylight, crisp shadows',
+  '阴天':'overcast soft light, diffused shadows',
+  '雨天':'rainy atmosphere, wet surfaces, reflections',
+  '黄昏':'golden hour, warm low sun, long shadows',
+  '夜晚':'night scene, artificial light sources, deep shadows',
+  '雾晨':'misty morning, low visibility, soft gradients'
+ }
+};
+
+function cleanText(raw){
+ return String(raw||'')
+  .replace(/<script[\s\S]*?<\/script>/gi,' ')
+  .replace(/<style[\s\S]*?<\/style>/gi,' ')
+  .replace(/<[^>]+>/g,' ')
+  .replace(/&nbsp;/g,' ')
+  .replace(/&amp;/g,'&')
+  .replace(/```[\s\S]*?```/g,' ')
+  .replace(/[#>*`_~\-]{2,}/g,' ')
+  .replace(/\s+/g,' ')
+  .trim();
+}
+
+function makeDigest(text){
+ const cleaned=cleanText(text);
+ const zh=cleaned.match(/[\u4e00-\u9fa5，。；：、“”‘’！？（）\w\s]{20,}/g)||[];
+ const en=cleaned.match(/[A-Za-z][A-Za-z0-9,\s\-'.]{20,}/g)||[];
+ const picked=[...zh.slice(0,2),...en.slice(0,2)].join(' ');
+ return cleanText(picked).slice(0,360);
+}
+
+function repoPromptHint(){
+ if(!$('useRepoRules').checked||!repoRuleDigest)return '';
+ return `Repository aesthetic rule summary: ${repoRuleDigest.slice(0,220)}.`;
+}
+
+function buildTangPrompt(){
+ const base=$('prompt').value.trim();
+ const cat=MAP.cat[activeCat]||activeCat;
+ const pose=MAP.pose[activePose]||activePose;
+ const light=MAP.light[$('light').value]||$('light').value;
+ const tone=MAP.tone[$('tone').value]||$('tone').value;
+ const narrative=MAP.narrative[$('narrative').value]||'';
+ const lens=MAP.lens[$('lens').value]||'';
+ const aesthetic=MAP.aesthetic[$('aesthetic').value]||'';
+ const time=MAP.time[$('time').value]||'';
+ const neg=$('negative').value.trim();
+
+ const prefix='A cinematic photograph where the world exists before the lens. Grounded believable environment, layered narrative details, natural light logic, restrained color harmony.';
+ const parts=[
+  prefix,
+  repoPromptHint(),
+  narrative?`Environment and narrative: ${narrative}.`:'',
+  `Subject: ${cat}; ${pose}.`,
+  `Lighting: ${light}; ${time}.`,
+  `Camera and lens: ${lens}.`,
+  `Color and aesthetic: ${tone}; ${aesthetic}.`,
+  base?`Additional scene notes: ${base}.`:'',
+  neg?`Avoid: ${neg}.`:''
+ ].filter(Boolean);
+ return parts.join(' ');
+}
+
+function autoTang(){
+ if(!$('useTang').checked)return;
+ if(tangDirty)return;
+ $('tangPreview').value=buildTangPrompt();
+ $('tangMeta').textContent=(repoLoaded?'已引用仓库规则摘要 · ':'尚未引用仓库文件 · ')+'原则：先让世界成立，再让镜头发生。';
+}
+
+function chips(id,cb){$(id).addEventListener('click',e=>{if(!e.target.classList.contains('chip'))return;$(id).querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');cb(e.target.textContent.trim());autoTang()})}
+chips('cats',v=>activeCat=v);chips('poses',v=>activePose=v);
+
+function status(t,p){$('status').textContent=t;if(p!==undefined)$('bar').style.width=Math.max(0,Math.min(100,p))+'%'}
+$('device').textContent='WebGPU：'+(navigator.gpu?'浏览器报告支持（仍需实际初始化验证）':'未检测到 navigator.gpu。当前浏览器可能不支持 WebGPU。');
+
+$('random').onclick=()=>{activePose=poses[Math.floor(Math.random()*poses.length)];$('poses').querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent.trim()===activePose));autoTang();status('已选择：'+activePose)};
+$('clear').onclick=()=>{images.forEach(x=>URL.revokeObjectURL(x.url));images=[];render()};
+
+function render(){
+ const g=$('gallery');g.innerHTML='';
+ if(!images.length){g.innerHTML='<div class="empty">✧<br><br>还没有生成图片</div>';return}
+ images.forEach((x,i)=>{
+  const box=document.createElement('div');box.className='item';
+  const im=document.createElement('img');im.src=x.url;
+  const meta=document.createElement('div');
+  const label=document.createElement('span');label.textContent=x.label;
+  const a=document.createElement('a');a.href=x.url;a.download=`studio18-${String(i+1).padStart(2,'0')}.png`;a.textContent='下载';
+  meta.append(label,a);box.append(im,meta);g.append(box);
+ });
+}
+
+async function tryFetchText(url){
+ const r=await fetch(url,{cache:'no-store'});
+ if(!r.ok)throw new Error('HTTP '+r.status);
+ return await r.text();
+}
+
+async function loadRepoRules(){
+ if(repoLoading)return;
+ repoLoading=true;
+ $('repoStatus').textContent='正在读取仓库 '+REPO+' …';
+ const found=[];
+ let files=[];
+
+ try{
+  const api=await tryFetchText(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
+  const data=JSON.parse(api);
+  if(Array.isArray(data.tree)){
+   files=data.tree
+    .filter(x=>x.type==='blob'&&/\.(md|txt|json|html?)$/i.test(x.path))
+    .map(x=>x.path)
+    .filter(p=>!/^\.github\//.test(p));
+  }
+ }catch(e){}
+
+ const uniq=[...new Set([...files.slice(0,12),...CANDIDATES])];
+ const picked=uniq.slice(0,10);
+
+ for(const p of picked){
+  const encoded=p.split('/').map(encodeURIComponent).join('/');
+  const urls=[
+   `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${encoded}`,
+   `./${encoded}`,
+   `https://raw.githubusercontent.com/${UPSTREAM}/main/${encoded}`
+  ];
+  let text='';
+  for(const u of urls){
+   try{ text=await tryFetchText(u); if(text&&text.trim())break; }catch(e){}
+  }
+  if(text&&text.trim()){
+   const cleaned=cleanText(text);
+   if(cleaned.length>40){
+    found.push({path:p,text:cleaned});
+   }
+  }
+  if(found.length>=3)break;
+ }
+
+ if(!found.length){
+  repoLoaded=false;repoRuleDigest='';
+  $('repoStatus').textContent='未能读取仓库文件。\n请确认：\n1. 已通过 GitHub Pages 或本地 HTTP 服务打开本页；\n2. 仓库为公开仓库；\n3. 仓库 main 分支存在 README.md 或糖水机规则文件。\n当前会退回本地内置糖水机规则。';
+  repoLoading=false;autoTang();return;
+ }
+
+ repoRulesText=found.map(x=>`【${x.path}】\n${x.text}`).join('\n\n');
+ repoRuleDigest=makeDigest(repoRulesText);
+ repoLoaded=true;
+ const list=found.map(x=>x.path).join('、');
+ $('repoStatus').textContent=`已引用仓库文件：${list}\n提取规则摘要：${repoRuleDigest.slice(0,180)}${repoRuleDigest.length>180?'…':''}`;
+ repoLoading=false;
+ tangDirty=false;
+ autoTang();
+}
+
+$('fetchRepo').onclick=loadRepoRules;
+
+$('buildTang').onclick=()=>{tangDirty=false;$('tangPreview').value=buildTangPrompt();status('糖水机提示词已刷新。');};
+$('tangPreview').addEventListener('input',()=>{tangDirty=true});
+$('useTang').addEventListener('change',()=>{if($('useTang').checked){tangDirty=false;autoTang();}});
+$('useRepoRules').addEventListener('change',()=>{tangDirty=false;autoTang();});
+
+['narrative','lens','aesthetic','time','light','tone','negative','prompt'].forEach(id=>{
+ const el=$(id);if(!el)return;
+ el.addEventListener('input',()=>{tangDirty=false;autoTang()});
+ el.addEventListener('change',()=>{tangDirty=false;autoTang()});
+});
+
+autoTang();
+loadRepoRules().catch(()=>{});
+
+$('load').onclick=async()=>{
+ const b=$('load');b.disabled=true;
+ try{
+  status('正在载入浏览器生图组件……');
+  const mod=await import('https://esm.sh/web-txt2img@0.3.1');
+  const Client=mod.Txt2ImgWorkerClient;
+  if(!Client)throw new Error('未找到 Txt2ImgWorkerClient 导出。');
+  client=Client.createDefault();
+  const caps=await client.detect();
+  $('device').textContent='WebGPU：'+(caps.webgpu?'可用':'不可用')+'；WASM：'+(caps.wasm?'可用':'不可用');
+  if(!caps.webgpu)throw new Error('当前浏览器或设备没有可用 WebGPU。请尝试桌面 Chrome / Edge。');
+  status('正在下载并初始化 SD-Turbo 模型。首次下载约需数 GB，请保持页面打开……',0);
+  const loaded=await client.load('sd-turbo',{backendPreference:['webgpu']},p=>{status('模型下载 / 初始化中：'+(p.message||'')+(p.pct!=null?' '+p.pct+'%':''),p.pct??0)});
+  if(!loaded?.ok)throw new Error(loaded?.message||'模型加载失败');
+  $('generate').disabled=false;status('模型已就绪。现在可以开始生成。',100);
+ }catch(e){status('模型加载失败：'+e.message+'\n请确认网络可访问模型文件、浏览器支持 WebGPU，并使用安全上下文（HTTPS 或 localhost）。');client=null}
+ finally{b.disabled=false}
+};
+
+$('stop').onclick=()=>{stopFlag=true;status('正在停止后续批量任务……')};
+
+$('generate').onclick=async()=>{
+ if(!client)return;
+ const n=Number($('count').value);
+ const btn=$('generate');btn.disabled=true;$('stop').disabled=false;stopFlag=false;
+ const neg=$('negative').value.trim();
+
+ let basePrompt;
+ if($('useTang').checked){
+  let tp=$('tangPreview').value.trim();
+  if(!tp||!tangDirty){tp=buildTangPrompt();$('tangPreview').value=tp;}
+  basePrompt=tp;
+  if(neg&&!basePrompt.includes('Avoid:'))basePrompt+=` Avoid: ${neg}.`;
+ }else{
+  basePrompt=[
+   `An adult fictional character.`,
+   `Category: ${activeCat}.`,
+   `Pose and framing: ${activePose}.`,
+   `Lighting: ${$('light').value}.`,
+   `Color palette: ${$('tone').value}.`,
+   $('prompt').value.trim(),
+   neg?`Avoid: ${neg}.`:''
+  ].filter(Boolean).join(' ');
+ }
+
+ try{
+  for(let i=0;i<n;i++){
+   if(stopFlag)break;
+   const seedRaw=$('seed').value;
+   const seed=seedRaw===''?Math.floor(Math.random()*2147483647):(Number(seedRaw)+i);
+   status(`正在生成第 ${i+1}/${n} 张……`,i/n*100);
+   const {promise}=client.generate({prompt:basePrompt,seed},e=>{if(e.phase)status(`第 ${i+1}/${n} 张：${e.phase}`,i/n*100)});
+   const result=await promise;
+   if(!result.ok)throw new Error(result.message||result.reason||'生成失败');
+   const url=URL.createObjectURL(result.blob);
+   images.unshift({url,label:`${activeCat} · ${activePose}`});
+   render();
+   status(`已完成 ${i+1}/${n} 张。`,(i+1)/n*100);
+  }
+  if(stopFlag)status(`已停止。当前完成 ${images.length} 张。`);
+  else status(`批量任务完成：本次请求 ${n} 张。`,100);
+ }catch(e){status('生成中断：'+e.message)}
+ finally{btn.disabled=false;$('stop').disabled=true}
+};
+</script>
+</body></html>
