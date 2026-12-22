@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1412">
+<title>糖水机 · 仓库模具直连版</title>
+<style>
+:root{--bg:#0d1210;--card:#141c18;--line:#2b3a33;--text:#f2f7f4;--muted:#9fb0a8;--mint:#8ef0c0;--gold:#f6d58e;--red:#ff8b8b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1d352a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif}
+header{padding:14px 4vw;border-bottom:1px solid #ffffff14;display:flex;justify-content:space-between;align-items:center;background:#0d1210e6;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:800;font-size:18px}.logo b{color:var(--mint)}
+.tag{border:1px solid #8ef0c066;color:#c8ffe6;padding:4px 10px;border-radius:30px;font-size:12px}
+main{max-width:1200px;margin:auto;padding:18px 3vw 70px}
+.grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:16px;align-items:start}
+.card{background:linear-gradient(145deg,#17211c,#121915);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:0 0 12px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;color:#d7e4dd;margin-bottom:5px}
+textarea,select,input{width:100%;background:#0b100e;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;outline:none;font:inherit}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,select:focus,input:focus{border-color:var(--mint)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:750;background:linear-gradient(110deg,#9ef3c8,#f4d892);color:#122018}
+button.alt{background:#1e2a24;border:1px solid var(--line);color:var(--text)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{margin-top:10px;padding:10px;border-radius:10px;background:#0b100e;border:1px solid var(--line);color:var(--muted);font-size:12px;white-space:pre-wrap}
+.repo-box{border:1px solid #8ef0c044;background:#0f1713;border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px;color:#cfe9dc;white-space:pre-wrap}
+.prompt-box{min-height:210px;font-size:12px;line-height:1.55;color:#d8f5e6}
+.meta{font-size:11px;color:#8fa39a;margin-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b100e}
+.item img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+.item .bar{padding:7px 8px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.item a{color:#aef7d4;text-decoration:none}
+.empty{grid-column:1/-1;text-align:center;border:1px dashed #3a5146;border-radius:12px;padding:36px 12px;color:var(--muted)}
+.note{font-size:11px;color:var(--muted);background:#0b100e;border:1px solid var(--line);border-radius:10px;padding:9px;margin-top:10px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;background:#1d3329;color:#a8f3d0;border:1px solid #8ef0c044}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:500px){.row{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✦ 糖水机 <b>模具直连版</b></div>
+  <div class="tag">读取仓库规则 + 穿搭模具</div>
+</header>
+
+<main>
+<h1>糖水机美学编译 · 出图工作台</h1>
+<div class="repo-box" id="repoStatus">正在读取仓库模板文件……</div>
+
+<div class="grid">
+<section class="card">
+  <h2>创作设置</h2>
+
+  <div class="field">
+    <label>画面内容（人物 / 场景 / 情绪）</label>
+    <textarea id="idea">一位成年女性，雨后初晴的街角旧书店门口，自然放松地站着，手拿一本书，真实生活感，不要摆拍。</textarea>
+  </div>
+
+  <div class="field">
+    <label>穿搭模具（来自仓库 reference.outfits.md）</label>
+    <select id="outfitSelect"><option value="">自动（按画面内容生成）</option></select>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>时间 · 天气</label>
+      <select id="weather">
+        <option>雨后初晴</option><option>清晨薄雾</option><option>午后斜阳</option>
+        <option>黄昏暖光</option><option>阴天柔光</option><option>夜晚街灯</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>镜头 · 构图</label>
+      <select id="lens">
+        <option>中景平视</option><option>半身特写</option><option>全身环境</option>
+        <option>35mm 环境抓拍</option><option>85mm 浅景深</option><option>侧身回眸</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>光线</label>
+      <select id="light">
+        <option>店窗透出的暖光，有明确来处</option>
+        <option>柔和自然室内光</option>
+        <option>侧逆光轮廓</option>
+        <option>棚拍柔光</option>
+        <option>霓虹夜景反光</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>画幅比例</label>
+      <select id="ratio">
+        <option value="3:4">3:4 竖图</option>
+        <option value="1:1">1:1 方图</option>
+        <option value="4:3">4:3 横图</option>
+        <option value="9:16">9:16 手机竖图</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label>生成数量</label>
+      <select id="count">
+        <option value="1">1 张（推荐）</option>
+        <option value="2">2 张（间隔 45 秒）</option>
+        <option value="3">3 张（间隔 45 秒）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>随机种子</label>
+      <input id="seed" type="number" placeholder="留空自动随机">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>出图方式</label>
+    <select id="engine">
+      <option value="pollinations">在线免 Key（Pollinations · 自动防限流）</option>
+      <option value="local">本地 SD-Turbo（桌面 WebGPU）</option>
+    </select>
+  </div>
+
+  <div class="btns">
+    <button id="compile">编译糖水机提示词</button>
+    <button id="generate">编译并生成图片</button>
+    <button class="alt" id="reloadRepo">重新读取仓库模板</button>
+    <button class="alt" id="stop" disabled>停止</button>
+  </div>
+
+  <div class="status" id="status">准备就绪。默认在线出图，每次生成间隔约 45 秒避免触发免费限流。</div>
+  <div class="note">
+    提示：Pollinations 免费额度为每 45 秒 1 张。如果一次生成多张，页面会自动倒计时等待，不会直接返回蜜蜂占位图。若仍出现蜜蜂图，等 60 秒后再试。
+  </div>
+</section>
+
+<section class="card">
+  <h2>编译结果 & 出图</h2>
+  <div class="field">
+    <label>糖水机结构化提示词（已注入仓库规则与穿搭模具，可手动微调）</label>
+    <textarea id="compiledPrompt" class="prompt-box"></textarea>
+    <div class="meta" id="compileMeta">尚未编译</div>
+  </div>
+
+  <div class="btns" style="margin-bottom:12px">
+    <button class="alt" id="copyPrompt">复制提示词</button>
+    <button class="alt" id="clearGallery">清空图库</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <div class="empty">✧<br><br>还没有生成图片</div>
+  </div>
+</section>
+</div>
+</main>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const REPO='chen242643-cyber/tongseoi-machine';
+const BRANCH='main';
+const TARGET_FILES=[
+  'Tongseoi Machine.md',
+  'Tongseoi Machine.reference.outfits.md',
+  'README.md'
+];
+
+let repoText={};
+let outfitBlocks=[];
+let images=[];
+let stopFlag=false;
+let nextAllowedAt=0;
+
+const MAP={
+  weather:{
+    '雨后初晴':'雨后初晴，空气通透，地面有轻微湿润反光',
+    '清晨薄雾':'清晨薄雾，低对比度柔光',
+    '午后斜阳':'午后斜阳，斑驳光影',
+    '黄昏暖光':'黄昏暖光，长阴影',
+    '阴天柔光':'阴天漫射柔光',
+    '夜晚街灯':'夜晚街灯，暖色人工光源与冷色环境对比'
+  },
+  lens:{
+    '中景平视':'中景平视，人物自然进入环境，前景只做氛围不抢主体',
+    '半身特写':'半身特写，视线自然，背景有生活层次',
+    '全身环境':'全身环境构图，人物与环境比例真实',
+    '35mm 环境抓拍':'35mm 环境抓拍，纪实视角，透视自然',
+    '85mm 浅景深':'85mm 浅景深，背景虚化但保留环境信息',
+    '侧身回眸':'侧身回眸，动作自然不摆拍'
+  },
+  light:{
+    '店窗透出的暖光，有明确来处':'店窗透出的暖光，光有明确来处，亮面与暗面分明',
+    '柔和自然室内光':'柔和自然室内光，光影过渡自然',
+    '侧逆光轮廓':'侧逆光轮廓，发丝与肩线受光',
+    '棚拍柔光':'棚拍柔光，受控高光',
+    '霓虹夜景反光':'霓虹夜景反光，地面与玻璃有反射'
+  }
+};
+
+function cleanText(raw){
+  return String(raw||'')
+    .replace(/\r/g,'')
+    .replace(/```[\s\S]*?```/g,' ')
+    .replace(/[ \t]+/g,' ')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+
+async function fetchWithFallback(path){
+  const encoded=path.split('/').map(encodeURIComponent).join('/');
+  const ts=Date.now();
+  const urls=[
+    `https://cdn.jsdelivr.net/gh/${REPO}@${BRANCH}/${encoded}?t=${ts}`,
+    `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${encoded}?t=${ts}`,
+    `./${encoded}?t=${ts}`
+  ];
+  for(const u of urls){
+    try{
+      const r=await fetch(u,{cache:'no-store'});
+      if(r.ok){
+        const t=await r.text();
+        if(t&&t.trim())return {text:t,url:u};
+      }
+    }catch(e){}
+  }
+  return null;
+}
+
+function parseOutfits(md){
+  const text=cleanText(md);
+  if(!text)return [];
+  const blocks=[];
+  // 按 Markdown 标题或列表项粗切
+  const parts=text.split(/\n(?=#{1,4}\s+|[-*]\s+(?:\*\*)?[\u4e00-\u9fa5A-Za-z])/);
+  for(const p of parts){
+    const line=cleanText(p).replace(/^#{1,4}\s*/,'').replace(/^[-*]\s*/,'');
+    if(line.length>=12){
+      blocks.push(line.slice(0,420));
+    }
+  }
+  if(!blocks.length){
+    const chunks=text.match(/[\s\S]{1,260}/g)||[];
+    chunks.slice(0,12).forEach(c=>{
+      const s=cleanText(c);
+      if(s.length>=12)blocks.push(s);
+    });
+  }
+  return [...new Set(blocks)].slice(0,24);
+}
+
+function fillOutfitSelect(){
+  const sel=$('outfitSelect');
+  const current=sel.value;
+  sel.innerHTML='<option value="">自动（按画面内容生成）</option>';
+  outfitBlocks.forEach((b,i)=>{
+    const opt=document.createElement('option');
+    opt.value=b;
+    opt.textContent=`模具 ${i+1}：${b.replace(/\s+/g,' ').slice(0,42)}…`;
+    sel.appendChild(opt);
+  });
+  if(current)sel.value=current;
+}
+
+function getRuleDigest(){
+  const main=cleanText(repoText['Tongseoi Machine.md']||'');
+  const readme=cleanText(repoText['README.md']||'');
+  const src=main||readme;
+  if(!src)return '';
+  // 提取包含关键词的段落/句子，最多 520 字
+  const lines=src.split(/\n+/).filter(x=>x.trim().length>8);
+  const keys=['后景','前景','中景','光源','镜头','构图','门禁','情绪','真实','世界','叙事','禁用','载体','摆拍'];
+  const picked=[];
+  for(const l of lines){
+    if(keys.some(k=>l.includes(k))){
+      picked.push(l.trim());
+      if(picked.join(' ').length>520)break;
+    }
+  }
+  if(!picked.length)return src.slice(0,480);
+  return picked.join('\n').slice(0,520);
+}
+
+async function loadRepo(){
+  $('repoStatus').textContent='正在读取仓库：'+TARGET_FILES.join('、')+' …';
+  repoText={};
+  const loaded=[];
+  const missing=[];
+
+  for(const f of TARGET_FILES){
+    const res=await fetchWithFallback(f);
+    if(res&&res.text){
+      repoText[f]=res.text;
+      loaded.push(`${f}（${res.text.length} 字）`);
+    }else{
+      missing.push(f);
+    }
+  }
+
+  const outfitMd=repoText['Tongseoi Machine.reference.outfits.md']||'';
+  outfitBlocks=parseOutfits(outfitMd);
+  fillOutfitSelect();
+
+  if(loaded.length){
+    $('repoStatus').textContent=
+      `✅ 已引用仓库文件：\n`+loaded.map(x=>'· '+x).join('\n')+
+      `\n\n穿搭模具解析数量：${outfitBlocks.length} 个`+
+      (missing.length?`\n未读取到：${missing.join('、')}`:'');
+  }else{
+    $('repoStatus').textContent=
+      `⚠️ 未能读取仓库文件。\n请确认仓库为 Public、main 分支存在这些文件，且页面通过 GitHub Pages 打开。\n将使用内置糖水机规则兜底。`;
+  }
+  compilePrompt();
+}
+
+function compilePrompt(){
+  const idea=$('idea').value.trim();
+  const weatherVal=$('weather').value;
+  const lensVal=$('lens').value;
+  const lightVal=$('light').value;
+  const outfit=$('outfitSelect').value;
+  const ruleDigest=getRuleDigest();
+  const outfitRaw=cleanText(repoText['Tongseoi Machine.reference.outfits.md']||'');
+
+  const weather=MAP.weather[weatherVal]||weatherVal;
+  const lens=MAP.lens[lensVal]||lensVal;
+  const light=MAP.light[lightVal]||lightVal;
+
+  const outfitText=outfit
+    ? `【穿搭模具】${outfit}`
+    : `【穿搭模具】根据画面内容自然生成，符合人物身份与场景，不浮夸不摆拍。`;
+
+  const lines=[
+    `【糖水机美学编译】让世界先成立，再让镜头发生。`,
+    `【世界与叙事】${idea||'一位成年人物的真实生活瞬间'}。画面必须像一个真实存在的世界，人物只是进入这个世界而非摆拍。`,
+    `【后景信息量】后景信息量≥前景+中景；前景只做氛围不抢主体，背景要有可读的生活痕迹与叙事信息。`,
+    `【时间·天气】${weather}。`,
+    `【光源】${light}；只描述镜头能记录的东西，亮面与暗面分明，有明确光源方向。`,
+    `【镜头·构图】${lens}。`,
+    outfitText,
+    `【文字与载体】若有文字，必须附着于真实载体，如招牌、书脊、纸页、包装，不要悬浮乱码。`,
+    `【情绪边界】明亮健康、克制自然；允许夜色、风雨与张力，但不低俗。`,
+    `【禁令门禁】禁用 masterpiece / best quality / 8k / 4k / ultra detailed 等无效质量标签；避免塑料感、过度磨皮、畸形手指、水印。`
+  ];
+
+  if(ruleDigest){
+    lines.push(`【仓库 Tongseoi Machine.md 规则摘要】\n${ruleDigest}`);
+  }
+  if(outfitRaw && !outfit){
+    lines.push(`【仓库穿搭参考摘要】\n${outfitRaw.slice(0,360)}`);
+  }
+
+  const compiled=lines.join('\n');
+  $('compiledPrompt').value=compiled;
+
+  const parts=[];
+  if(repoText['Tongseoi Machine.md'])parts.push('规则文件已注入');
+  if(repoText['Tongseoi Machine.reference.outfits.md'])parts.push(`穿搭模具已解析(${outfitBlocks.length})`);
+  if(outfit)parts.push('已选具体模具');
+  $('compileMeta').textContent=parts.length?parts.join(' · '):'使用内置糖水机规则';
+}
+
+function ratioSize(r){
+  switch(r){
+    case '1:1':return [768,768];
+    case '4:3':return [896,672];
+    case '9:16':return [672,1152];
+    default:return [768,1024];
+  }
+}
+
+function status(t){
+  $('status').textContent=t;
+}
+
+function render(){
+  const g=$('gallery');g.innerHTML='';
+  if(!images.length){
+    g.innerHTML='<div class="empty">✧<br><br>还没有生成图片</div>';
+    return;
+  }
+  images.forEach((x,i)=>{
+    const box=document.createElement('div');box.className='item';
+    const im=document.createElement('img');im.src=x.url;im.alt=x.label;
+    const bar=document.createElement('div');bar.className='bar';
+    const sp=document.createElement('span');sp.textContent=x.label;
+    const a=document.createElement('a');a.href=x.url;a.download=`tangseoi-${String(i+1).padStart(2,'0')}.png`;a.textContent='下载';
+    bar.append(sp,a);box.append(im,bar);g.append(box);
+  });
+}
+
+async function waitCooldown(){
+  const now=Date.now();
+  if(nextAllowedAt>now){
+    const sec=Math.ceil((nextAllowedAt-now)/1000);
+    for(let s=sec;s>0;s--){
+      if(stopFlag)throw new Error('已停止');
+      status(`防限流冷却中：还需等待 ${s} 秒…（免费接口每 45 秒 1 张）`);
+      await new Promise(r=>setTimeout(r,1000));
+    }
+  }
+}
+
+async function generatePollinations(prompt,seed,ratio,idx,total){
+  await waitCooldown();
+  if(stopFlag)throw new Error('已停止');
+  const [w,h]=ratioSize(ratio);
+  const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&seed=${seed}&model=flux&nologo=true&private=true`;
+  status(`正在生成第 ${idx+1}/${total} 张（在线免 Key）…`);
+  const r=await fetch(url,{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const blob=await r.blob();
+  if(!blob.type.startsWith('image/'))throw new Error('返回不是图片');
+  // 免费占位图通常体积较小，提示但不阻断
+  if(blob.size<18000){
+    status(`第 ${idx+1} 张返回图片较小，可能触发了免费限流占位图。请等 60 秒后再试。`);
+  }
+  nextAllowedAt=Date.now()+47000;
+  return URL.createObjectURL(blob);
+}
+
+let localClient=null;
+async function ensureLocalClient(){
+  if(localClient)return localClient;
+  status('正在载入本地 WebGPU 组件…');
+  const mod=await import('https://esm.sh/web-txt2img@0.3.1');
+  const Client=mod.Txt2ImgWorkerClient;
+  if(!Client)throw new Error('未找到 Txt2ImgWorkerClient');
+  localClient=Client.createDefault();
+  const caps=await localClient.detect();
+  if(!caps.webgpu)throw new Error('当前设备没有 WebGPU，手机端请使用在线免 Key 方式');
+  status('正在加载 SD-Turbo 本地模型（首次需下载数 GB）…');
+  const loaded=await localClient.load('sd-turbo',{backendPreference:['webgpu']},p=>{
+    status('本地模型加载中：'+(p.pct!=null?p.pct+'%':(p.message||'')));
+  });
+  if(!loaded?.ok)throw new Error(loaded?.message||'本地模型加载失败');
+  return localClient;
+}
+
+async function generateLocal(prompt,seed,idx,total){
+  const c=await ensureLocalClient();
+  status(`正在本地生成第 ${idx+1}/${total} 张…`);
+  const {promise}=c.generate({prompt,seed},e=>{
+    if(e.phase)status(`第 ${idx+1}/${total} 张：${e.phase}`);
+  });
+  const res=await promise;
+  if(!res.ok)throw new Error(res.message||res.reason||'生成失败');
+  return URL.createObjectURL(res.blob);
+}
+
+$('reloadRepo').onclick=()=>loadRepo();
+$('compile').onclick=()=>{compilePrompt();status('糖水机提示词已编译。');};
+$('copyPrompt').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('compiledPrompt').value);status('已复制提示词到剪贴板。');}
+  catch(e){status('复制失败，请手动长按选择复制。');}
+};
+$('clearGallery').onclick=()=>{
+  images.forEach(x=>URL.revokeObjectURL(x.url));
+  images=[];render();
+};
+$('stop').onclick=()=>{stopFlag=true;status('正在停止…');};
+
+$('generate').onclick=async()=>{
+  compilePrompt();
+  const prompt=$('compiledPrompt').value.trim();
+  if(!prompt){status('提示词为空');return;}
+  const n=Number($('count').value)||1;
+  const ratio=$('ratio').value;
+  const engine=$('engine').value;
+  const seedRaw=$('seed').value.trim();
+  const baseSeed=seedRaw===''?Math.floor(Math.random()*2147483647):Number(seedRaw);
+
+  const btn=$('generate');btn.disabled=true;$('stop').disabled=false;stopFlag=false;
+  try{
+    for(let i=0;i<n;i++){
+      if(stopFlag)break;
+      const seed=baseSeed+i;
+      const url=engine==='local'
+        ? await generateLocal(prompt,seed,i,n)
+        : await generatePollinations(prompt,seed,ratio,i,n);
+      images.unshift({url,label:`${engine==='local'?'本地':'在线'} · 种子 ${seed}`});
+      render();
+      status(`已完成 ${i+1}/${n} 张。`);
+    }
+    if(stopFlag)status('已停止。');
+    else status('生成完成。');
+  }catch(e){
+    status('生成中断：'+e.message);
+  }finally{
+    btn.disabled=false;$('stop').disabled=true;
+  }
+};
+
+['weather','lens','light'].forEach(id=>$(id).addEventListener('change',compilePrompt));
+['idea'].forEach(id=>$(id).addEventListener('input',()=>{}));
+$('outfitSelect').addEventListener('change',compilePrompt);
+
+render();
+loadRepo();
+</script>
+</body></html>
